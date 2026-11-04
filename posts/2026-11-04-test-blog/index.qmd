@@ -1,0 +1,29 @@
+---
+title: "First Blog Post"
+description: "A short description that appears on the listing page"
+date: 11-04-2026
+categories: [Quarto, R, MEDS, Geospatial]
+bibliography: references.bib
+citation:
+    url: https://pr-scilla.github.io/posts/2026-11-04-test-blog/
+# image: give path to an image
+draft: false # if true, it will not render on website
+---
+
+Here is where blog post content begins
+
+### Method 1 to add footnote
+
+I am going to insert a footnote here[^1]
+
+[^1]: Here is the associated footnote text.
+
+### Method 2 - Inline
+I am going to insert an inline footnote here^[Here is my inline footnote.]
+
+
+```{r}
+# Can include code chunks
+```
+
+This was explored in previous work [@csik2021].

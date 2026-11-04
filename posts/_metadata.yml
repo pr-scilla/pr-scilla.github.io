@@ -1,0 +1,11 @@
+# Re render posts only when source changes
+freeze: auto
+# Banner style title blocks
+title-block-banner: true
+
+
+author:
+    - name: Priscilla Pierce
+      url: https://pr-scilla.github.io/
+      affiliation: Master of Environmental Data Science Program at The Bren School
+      affiliation-url: https://ucsb-meds.github.io
