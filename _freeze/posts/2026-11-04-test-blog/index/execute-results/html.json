@@ -1,8 +1,8 @@
 {
-  "hash": "3892f2fbc9242c7b2475a1e7e01798da",
+  "hash": "77c2fcc298be90e00edb67bbf9236d32",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: \"First Blog Post\"\ndescription: \"A short description that appears on the listing page\"\ndate: 11-04-2026\ncategories: [Quarto, R, MEDS, Geospatial]\nbibliography: references.bib\ncitation:\n    url: https://pr-scilla.github.io/posts/2026-11-04-test-blog/\n# image: give path to an image\ndraft: false # if true, it will not render on website\n---\n\nHere is where blog post content begins\n\n### Method 1 to add footnote\n\nI am going to insert a footnote here[^1]\n\n[^1]: Here is the associated footnote text.\n\n### Method 2 - Inline\nI am going to insert an inline footnote here^[Here is my inline footnote.]\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\n# Can include code chunks\n```\n:::\n\n\nThis was explored in previous work [@csik2021].",
+    "markdown": "---\ntitle: \"First Blog Post\"\ndescription: \"A short description that appears on the listing page\"\ndate: 11-04-2026\ncategories: [Quarto, R, MEDS, Geospatial]\nbibliography: references.bib\ncitation:\n    url: https://pr-scilla.github.io/posts/2026-11-04-test-blog/\n# image: give path to an image\ndraft: true # if true, it will not render on website\n---\n\nHere is where blog post content begins\n\n### Method 1 to add footnote\n\nI am going to insert a footnote here[^1]\n\n[^1]: Here is the associated footnote text.\n\n### Method 2 - Inline\nI am going to insert an inline footnote here^[Here is my inline footnote.]\n\n\n\n::: {.cell}\n\n```{.r .cell-code}\n# Can include code chunks\n```\n:::\n\n\nThis was explored in previous work [@csik2021].",
     "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"

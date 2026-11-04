@@ -3,7 +3,7 @@ freeze: auto
 # Banner style title blocks
 title-block-banner: true
 
-
+# Author information applied to all posts
 author:
     - name: Priscilla Pierce
       url: https://pr-scilla.github.io/

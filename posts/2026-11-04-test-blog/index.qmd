@@ -7,7 +7,7 @@ bibliography: references.bib
 citation:
     url: https://pr-scilla.github.io/posts/2026-11-04-test-blog/
 # image: give path to an image
-draft: false # if true, it will not render on website
+draft: true # if true, it will not render on website
 ---
 
 Here is where blog post content begins
