@@ -1,0 +1,29 @@
+/*-- scss:defaults --*/
+
+// Import Google fonts
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+
+
+// Colors (define your palette)
+$dark-green: #52713f;
+$tan: #ffd59a;
+$dark-brown: #663434;
+$cream: #fffff0;
+$charcoal: #212222;
+$teal: #009D94;
+$orange: #ed8b22;
+
+// Assign to Quarto Sass variables
+$navbar-bg: $dark-green;        // navbar background
+$navbar-fg: $cream;   // navbar text/icons
+$navbar-hl: $orange;       // navbar hover highlight
+$body-bg: $cream;    // page background
+$body-color: $charcoal;        // page text
+$footer-bg: $cream;        // footer background
+$link-color: $teal;      // hyperlinks
+$code-bg: $cream;          // inline code background
+$code-color: $charcoal;      // inline code text
+
+/*-- scss:rules --*/
+
+/* Write your CSS rules below here */
