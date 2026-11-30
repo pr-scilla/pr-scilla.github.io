@@ -4,7 +4,7 @@ description: "EDS 223 Final"
 date: 12-2-2026
 #categories: [R, MEDS] update categories prior to posting
 citation:
-  url: https://pr-scilla.github.io/posts/2026-12-02-eds220-final/
+  url: https://pr-scilla.github.io/posts/2026-12-02-eds223-final/
 bibliography: references.bib
 #image: add image file to 2026-12-02-eds220-final folder 
 draft: true
