@@ -7,7 +7,7 @@ citation:
   url: https://pr-scilla.github.io/posts/2026-12-02-eds220-final/
 #bibliography: references.bib
 #image: add image file to 2026-12-02-eds220-final folder 
-draft: false
+draft: true
 ---
 
 Blog content
