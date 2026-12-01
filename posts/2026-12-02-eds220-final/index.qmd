@@ -637,7 +637,7 @@ palisades_eji_tracts.plot(
     ax=ax1,
 )
 # Add Palisades fire perimeter
-palisades.boundary.plot(ax=ax1, color='#4b4b4b', linewidth=2, linestyle='--')
+palisades.boundary.plot(ax=ax1, color='#4b4b4b', linewidth=1, linestyle='--')
 ax1.set_title('Palisades Fire Area')
 ax1.axis('off')
 
@@ -650,7 +650,7 @@ eaton_eji_tracts.plot(
     ax=ax2,
 )
 # Add Eaton fire perimeter
-eaton.boundary.plot(ax=ax2, color='#4b4b4b', linewidth=2, linestyle='--')
+eaton.boundary.plot(ax=ax2, color='#4b4b4b', linewidth=1, linestyle='--')
 ax2.set_title('Eaton Fire Area')
 ax2.axis('off')
 
