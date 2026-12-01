@@ -1,13 +1,31 @@
 ---
-title: "EDS 220 Final"
-description: "EDS 220 Final"
+title: "Eaton and Palisades Fires: Fire Scars and Social Considerations"
+description: "Visualizing landscape fire scars and social factors in areas impacted by the 2025 Eaton and Palisades fires"
 date: 12-2-2026
-#categories: [R, MEDS] update categories prior to posting
+categories: [Fire, Social Dimensions, Python, MEDS]
+bibliography: references.bib
 citation:
-  url: https://pr-scilla.github.io/posts/2026-12-02-eds220-final/
-#bibliography: references.bib
+    url: https://pr-scilla.github.io/posts/2026-12-02-eds220-final/
 #image: add image file to 2026-12-02-eds220-final folder 
 draft: true
 ---
 
-Blog content
+# Eaton and Palisades Fires: Fire Scars and Social Considerations
+
+The January 2025 Eaton and Palisades fires consumed more than 38,000 acres of Los Angeles County [@caloes2026]. Tens of thousands of residents were displaced, thousands of structures were destroyed, and large areas of the foothills and coast sustained severe damage. Wildfire impacts extend far beyond the initial blaze, with social factors shaping how and when communities evacuate and recover.
+
+This analysis explores environmental and social impacts of the 2025 Eaton and Palisades fires through data exploration, visualization of fire scars in true color and false color imagery, and exploration of social factors within the fire perimeters. The analysis is separated into two parts:
+
+**Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery:** This section uses fire perimeter data [@eaton-perimeter] and Landsat 8 satellite surface reflectance data [@landsat] to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.
+
+**Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:** This section uses fire perimeter data [@eaton-perimeter] and Environmental Justice Index (EJI) data [@EJI] from the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR) to compare an environmental justice indicator across the fire areas.
+
+For additional information on this analysis, refer to the [GitHub repository](https://github.com/pr-scilla/eaton-and-palisades-fire-analysis) for this project.
+
+## Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery
+
+## Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters
+
+## Acknowledgements
+
+This analysis was performed as part of the final project for [EDS 220 - Working with Environmental Datasets](https://meds-eds-220.github.io/), taught by [Carmen Galaz García](https://github.com/carmengg). Code for this projects is based on homework and discussion section exercises from this course.
