@@ -29,6 +29,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -199,8 +234,19 @@ div.csl-indent {
   <ul>
   <li><a href="#eaton-and-palisades-fires-fire-scars-and-social-considerations" id="toc-eaton-and-palisades-fires-fire-scars-and-social-considerations" class="nav-link active" data-scroll-target="#eaton-and-palisades-fires-fire-scars-and-social-considerations">Eaton and Palisades Fires: Fire Scars and Social Considerations</a>
   <ul class="collapse">
-  <li><a href="#part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery" id="toc-part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery" class="nav-link" data-scroll-target="#part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery">Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery</a></li>
-  <li><a href="#part-2-comparing-environmental-justice-indicators-in-the-eaton-and-palisades-perimeters" id="toc-part-2-comparing-environmental-justice-indicators-in-the-eaton-and-palisades-perimeters" class="nav-link" data-scroll-target="#part-2-comparing-environmental-justice-indicators-in-the-eaton-and-palisades-perimeters">Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters</a></li>
+  <li><a href="#part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery" id="toc-part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery" class="nav-link" data-scroll-target="#part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery">Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery</a>
+  <ul class="collapse">
+  <li><a href="#about" id="toc-about" class="nav-link" data-scroll-target="#about">About</a></li>
+  <li><a href="#highlights" id="toc-highlights" class="nav-link" data-scroll-target="#highlights">Highlights</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  <li><a href="#data-analysis-workflow" id="toc-data-analysis-workflow" class="nav-link" data-scroll-target="#data-analysis-workflow">Data Analysis Workflow</a></li>
+  </ul></li>
+  <li><a href="#part-2-comparing-environmental-justice-indicators-in-the-eaton-and-palisades-perimeters" id="toc-part-2-comparing-environmental-justice-indicators-in-the-eaton-and-palisades-perimeters" class="nav-link" data-scroll-target="#part-2-comparing-environmental-justice-indicators-in-the-eaton-and-palisades-perimeters">Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters</a>
+  <ul class="collapse">
+  <li><a href="#about-1" id="toc-about-1" class="nav-link" data-scroll-target="#about-1">About</a></li>
+  <li><a href="#highlights-1" id="toc-highlights-1" class="nav-link" data-scroll-target="#highlights-1">Highlights</a></li>
+  <li><a href="#data-sources-1" id="toc-data-sources-1" class="nav-link" data-scroll-target="#data-sources-1">Data Sources</a></li>
+  </ul></li>
   <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
   </ul></li>
   </ul>
@@ -215,16 +261,197 @@ div.csl-indent {
 
 <section id="eaton-and-palisades-fires-fire-scars-and-social-considerations" class="level1">
 <h1>Eaton and Palisades Fires: Fire Scars and Social Considerations</h1>
+<p><img src="eaton_fire.png" class="img-fluid" alt="A firefighter battling the Eaton Fire"> Image credit: <a href="https://people.com/eaton-and-palisades-wildfires-are-fully-contained-authorities-8780189">People</a></p>
 <p>The January 2025 Eaton and Palisades fires consumed more than 38,000 acres of Los Angeles County <span class="citation" data-cites="caloes2026">(<a href="#ref-caloes2026" role="doc-biblioref">Cal OES News 2026</a>)</span>. Tens of thousands of residents were displaced, thousands of structures were destroyed, and large areas of the foothills and coast sustained severe damage. Wildfire impacts extend far beyond the initial blaze, with social factors shaping how and when communities evacuate and recover.</p>
 <p>This analysis explores environmental and social impacts of the 2025 Eaton and Palisades fires through data exploration, visualization of fire scars in true color and false color imagery, and exploration of social factors within the fire perimeters. The analysis is separated into two parts:</p>
-<p><strong>Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery:</strong> This section uses fire perimeter data <span class="citation" data-cites="eaton-perimeter">(<a href="#ref-eaton-perimeter" role="doc-biblioref">County of Los Angeles Open Data 2026</a>)</span> and Landsat 8 satellite surface reflectance data <span class="citation" data-cites="landsat">(<a href="#ref-landsat" role="doc-biblioref">Microsoft Planetary Computer 2025</a>)</span> to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.</p>
-<p><strong>Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:</strong> This section uses fire perimeter data <span class="citation" data-cites="eaton-perimeter">(<a href="#ref-eaton-perimeter" role="doc-biblioref">County of Los Angeles Open Data 2026</a>)</span> and Environmental Justice Index (EJI) data <span class="citation" data-cites="EJI">(<a href="#ref-EJI" role="doc-biblioref">Centers for Disease Control and Prevention and Agency for Toxic Substances and Disease Registry 2024</a>)</span> to compare an environmental justice indicator across the fire areas.</p>
+<p><strong>Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery:</strong> This section uses fire perimeter data <span class="citation" data-cites="eaton-perimeter">(<a href="#ref-eaton-perimeter" role="doc-biblioref">County of Los Angeles Open Data 2026a</a>)</span> and Landsat 8 satellite surface reflectance data <span class="citation" data-cites="landsat">(<a href="#ref-landsat" role="doc-biblioref">Microsoft Planetary Computer 2025</a>)</span> to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.</p>
+<p><strong>Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:</strong> This section uses fire perimeter data <span class="citation" data-cites="palisades-perimeter">(<a href="#ref-palisades-perimeter" role="doc-biblioref">County of Los Angeles Open Data 2026b</a>)</span> and Environmental Justice Index (EJI) data <span class="citation" data-cites="EJI">(<a href="#ref-EJI" role="doc-biblioref">Centers for Disease Control and Prevention and Agency for Toxic Substances and Disease Registry 2024</a>)</span> to compare an environmental justice indicator across the fire areas.</p>
 <p>For additional information on this analysis, refer to the <a href="https://github.com/pr-scilla/eaton-and-palisades-fire-analysis">GitHub repository</a> for this project.</p>
 <section id="part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery" class="level2">
 <h2 class="anchored" data-anchor-id="part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery">Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery</h2>
+<section id="about" class="level3">
+<h3 class="anchored" data-anchor-id="about">About</h3>
+<p>This section details the workflow for visualizing the Eaton and Palisades fire scars using Landsat 8 satellite reflectance data and recorded fire perimeters. Appropriate visualization of fire scars enables researchers, land managers, and disaster service workers to pinpoint high-risk areas and guide recovery efforts. False color imagery uses satellite data to assign infrared bands to visible colors to highlight vegetation health, fire scars, and burn severity.</p>
+</section>
+<section id="highlights" class="level3">
+<h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
+<ul>
+<li><p>Data exploration and data manipulation of Eaton and Palisades GeoDataFrame fire perimeter data using the GeoPandas library</p></li>
+<li><p>Exploring and wrangling Landsat Collection 2 Level-2 raster data using xarray and rioxarray libraries</p></li>
+<li><p>Visualizing remote sensing data through map creation and false color imagery</p></li>
+</ul>
+</section>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
+<p><strong>Eaton and Palisades Fire Perimeter Data</strong></p>
+<p>The perimeter shapefiles for the 2025 Eaton and Palisades fires were accessed through the <a href="https://data.lacounty.gov/">County of Los Angeles Open Data</a> portal <span class="citation" data-cites="eaton-perimeter">(<a href="#ref-eaton-perimeter" role="doc-biblioref">County of Los Angeles Open Data 2026a</a>)</span>. The County of Los Angeles Open Data site provides a wide range of open access data prepared by the County and shared to promote transparency, accountability, and community engagement. The County of Los Angeles credits <a href="https://www.arcgis.com/home/item.html?id=c3c10388e3b24cec8a954ba10458039d#overview">CAL FIRE’s Historical Fire Perimeter Dataset</a> as the original source for their Eaton and Palisades fire perimeter data.</p>
+<p><strong>Landsat Collection 2 Level-2 Data</strong></p>
+<p>This assignment utilizes Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data collected by the Landsat 8 satellite, which has been simplified to include red, green, blue, near-infrared and shortwave infrared bands. The Landsat data were retrieved from the Microsoft Planetary Computer data catalog and clipped to an area surrounding the 2025 Eaton and Palisades fire perimeters by the EDS 220 instructing team. Data were accessed through the EDS 2020 course shared <a href="https://drive.google.com/drive/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP">Google Drive</a>.</p>
+</section>
+<section id="data-analysis-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="data-analysis-workflow">Data Analysis Workflow</h3>
+<section id="import-libraries" class="level4">
+<h4 class="anchored" data-anchor-id="import-libraries">Import Libraries</h4>
+<p>The following libraries are used to wrangle the data and visualize the Eaton and Palisades fire scars:</p>
+<div id="868c0276" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Libraries used for data manipulation</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np                  </span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd               </span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Library used for working with fire perimeter data</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd              </span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Libraries used for working with Landsat data</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> xarray <span class="im">as</span> xr                  </span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> rioxarray <span class="im">as</span> rioxr            </span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Libraries used for visualizations</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt   </span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Patch <span class="co"># For creating custom map legends</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Set display settings to show all columns</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>pd.set_option(<span class="st">"display.max.columns"</span>, <span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="eaton-and-palisades-fire-perimeter-exploration" class="level4">
+<h4 class="anchored" data-anchor-id="eaton-and-palisades-fire-perimeter-exploration">Eaton and Palisades Fire Perimeter Exploration</h4>
+<p>The first step in the workflow involves importing the Eaton and Palisades fire perimeter data and performing preliminary exploration.</p>
+<p>Before working with geospatial data, it is important to understand which coordinate reference system (CRS) is used, and whether that CRS is geographic (uses angular units, such as degrees) or projected (uses linear units, such as meters).</p>
+<div id="739250d0" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load Eaton and Palisades perimeters</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>eaton <span class="op">=</span> gpd.read_file(<span class="st">'data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp'</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>palisades <span class="op">=</span> gpd.read_file(<span class="st">'data/Palisades_Perimeter_20250121/Palisades_Perimieter_20250121.shp'</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Verify that CRSs match</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> eaton.crs <span class="op">==</span> palisades.crs</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Explore the Eaton and Palisades fire perimeter data</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> [eaton, palisades]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>fire <span class="op">=</span> [<span class="st">"Eaton"</span>, <span class="st">"Palisades"</span>]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> data, name <span class="kw">in</span> <span class="bu">zip</span>(df, fire):</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Check if CRS is geographic or projected</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> data.crs.is_geographic <span class="op">==</span> <span class="va">True</span>:</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"The </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> perimeter data utilizes a geographic CRS"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"The CRS of the </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> perimeter is: </span><span class="sc">{</span>data<span class="sc">.</span>crs<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> data.crs.is_projected <span class="op">==</span> <span class="va">True</span>:</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"The </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> perimeter data utilizes a projected CRS"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"The CRS of the fire perimeter is: </span><span class="sc">{</span>data<span class="sc">.</span>crs<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"No CRS associated with </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> data"</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"The type of geometry in the </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> perimeter data is: </span><span class="sc">{</span>data<span class="sc">.</span>geom_type<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"There are </span><span class="sc">{</span>data<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> rows and </span><span class="sc">{</span>data<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> columns in the </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> GeoDataFrame."</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The Eaton perimeter data utilizes a geographic CRS
+The CRS of the Eaton perimeter is: GEOGCS["GCS_North_American_1983",DATUM["D_North_American_1983",SPHEROID["GRS_1980",6378137,298.257222101]],PRIMEM["Greenwich",0],UNIT["Degree",0.0174532925199433],AXIS["Longitude",EAST],AXIS["Latitude",NORTH]]
+The type of geometry in the Eaton perimeter data is: 0    MultiPolygon
+dtype: object
+There are 1 rows and 24 columns in the Eaton GeoDataFrame.
+
+
+The Palisades perimeter data utilizes a geographic CRS
+The CRS of the Palisades perimeter is: GEOGCS["GCS_North_American_1983",DATUM["D_North_American_1983",SPHEROID["GRS_1980",6378137,298.257222101]],PRIMEM["Greenwich",0],UNIT["Degree",0.0174532925199433],AXIS["Longitude",EAST],AXIS["Latitude",NORTH]]
+The type of geometry in the Palisades perimeter data is: 0    MultiPolygon
+dtype: object
+There are 1 rows and 24 columns in the Palisades GeoDataFrame.
+
+</code></pre>
+</div>
+</div>
+<p>Let’s explore the column names and data types in the Eaton and Palisades fire perimeter dataframes:</p>
+<div id="9b09f9be" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Examine column names and information in perimeter dataframes</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Eaton perimeter dataframe:</span><span class="ch">\n</span><span class="sc">{</span>eaton<span class="sc">.</span>info()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Palisades perimeter dataframe:</span><span class="ch">\n</span><span class="sc">{</span>palisades<span class="sc">.</span>info()<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'geopandas.geodataframe.GeoDataFrame'&gt;
+RangeIndex: 1 entries, 0 to 0
+Data columns (total 24 columns):
+ #   Column      Non-Null Count  Dtype   
+---  ------      --------------  -----   
+ 0   OBJECTID    1 non-null      int64   
+ 1   YEAR_       1 non-null      int64   
+ 2   STATE       1 non-null      object  
+ 3   AGENCY      1 non-null      object  
+ 4   UNIT_ID     1 non-null      object  
+ 5   FIRE_NAME   1 non-null      object  
+ 6   type        1 non-null      object  
+ 7   INC_NUM     1 non-null      object  
+ 8   IRWINID     1 non-null      object  
+ 9   ALARM_DATE  1 non-null      object  
+ 10  CONT_DATE   1 non-null      object  
+ 11  CAUSE       1 non-null      int64   
+ 12  C_METHOD    1 non-null      int64   
+ 13  OBJECTIVE   1 non-null      int64   
+ 14  GIS_ACRES   1 non-null      float64 
+ 15  COMMENTS    0 non-null      object  
+ 16  COMPLEX_NA  0 non-null      object  
+ 17  COMPLEX_ID  0 non-null      object  
+ 18  FIRE_NUM    0 non-null      object  
+ 19  GlobalID    1 non-null      object  
+ 20  DECADES     1 non-null      object  
+ 21  Shape__Are  1 non-null      float64 
+ 22  Shape__Len  1 non-null      float64 
+ 23  geometry    1 non-null      geometry
+dtypes: float64(3), geometry(1), int64(5), object(15)
+memory usage: 324.0+ bytes
+Eaton perimeter dataframe:
+None
+&lt;class 'geopandas.geodataframe.GeoDataFrame'&gt;
+RangeIndex: 1 entries, 0 to 0
+Data columns (total 24 columns):
+ #   Column      Non-Null Count  Dtype   
+---  ------      --------------  -----   
+ 0   OBJECTID    1 non-null      int64   
+ 1   YEAR_       1 non-null      int64   
+ 2   STATE       1 non-null      object  
+ 3   AGENCY      1 non-null      object  
+ 4   UNIT_ID     1 non-null      object  
+ 5   FIRE_NAME   1 non-null      object  
+ 6   type        1 non-null      object  
+ 7   INC_NUM     1 non-null      object  
+ 8   IRWINID     1 non-null      object  
+ 9   ALARM_DATE  1 non-null      object  
+ 10  CONT_DATE   1 non-null      object  
+ 11  CAUSE       1 non-null      int64   
+ 12  C_METHOD    1 non-null      int64   
+ 13  OBJECTIVE   1 non-null      int64   
+ 14  GIS_ACRES   1 non-null      float64 
+ 15  COMMENTS    0 non-null      object  
+ 16  COMPLEX_NA  0 non-null      object  
+ 17  COMPLEX_ID  0 non-null      object  
+ 18  FIRE_NUM    0 non-null      object  
+ 19  GlobalID    1 non-null      object  
+ 20  DECADES     1 non-null      object  
+ 21  Shape__Are  1 non-null      float64 
+ 22  Shape__Len  1 non-null      float64 
+ 23  geometry    1 non-null      geometry
+dtypes: float64(3), geometry(1), int64(5), object(15)
+memory usage: 324.0+ bytes
+Palisades perimeter dataframe:
+None</code></pre>
+</div>
+</div>
+<p><strong>Summary of Eaton and Palisades Fire Perimeter Data:</strong> - The Eaton and Palisades fire perimeters are represented as multipolygon geometries in the EPSG:4269 geographic CRS.</p>
+</section>
+</section>
 </section>
 <section id="part-2-comparing-environmental-justice-indicators-in-the-eaton-and-palisades-perimeters" class="level2">
 <h2 class="anchored" data-anchor-id="part-2-comparing-environmental-justice-indicators-in-the-eaton-and-palisades-perimeters">Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters</h2>
+<section id="about-1" class="level3">
+<h3 class="anchored" data-anchor-id="about-1">About</h3>
+</section>
+<section id="highlights-1" class="level3">
+<h3 class="anchored" data-anchor-id="highlights-1">Highlights</h3>
+</section>
+<section id="data-sources-1" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources-1">Data Sources</h3>
+</section>
 </section>
 <section id="acknowledgements" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
@@ -243,7 +470,10 @@ Cal OES News. 2026. <em>A Year After the LA Fires: Pacific Palisades and Altaden
 Centers for Disease Control and Prevention and Agency for Toxic Substances and Disease Registry. 2024. <span>“2024 Environmental Justice Index.”</span> <a href="https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html">https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html</a>.
 </div>
 <div id="ref-eaton-perimeter" class="csl-entry" role="listitem">
-County of Los Angeles Open Data. 2026. <span>“Eaton_perimeter_20250121.”</span> <a href="https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about">https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about</a>.
+County of Los Angeles Open Data. 2026a. <span>“Eaton_perimeter_20250121.”</span> <a href="https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about">https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about</a>.
+</div>
+<div id="ref-palisades-perimeter" class="csl-entry" role="listitem">
+County of Los Angeles Open Data. 2026b. <span>“Palisades_perimieter_20250121.”</span> <a href="https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about">https://data.lacounty.gov/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about</a>.
 </div>
 <div id="ref-landsat" class="csl-entry" role="listitem">
 Microsoft Planetary Computer. 2025. <span>“Landsat Collection 2 Level-2 Atmospherically Corrected Surface Reflectance Data.”</span> <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2">https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2</a>.

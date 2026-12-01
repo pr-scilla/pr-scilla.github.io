@@ -13,19 +13,160 @@ draft-mode: unlinked
 
 # Eaton and Palisades Fires: Fire Scars and Social Considerations
 
+![A firefighter battling the Eaton Fire](eaton_fire.png)
+Image credit: [People](https://people.com/eaton-and-palisades-wildfires-are-fully-contained-authorities-8780189)
+
 The January 2025 Eaton and Palisades fires consumed more than 38,000 acres of Los Angeles County [@caloes2026]. Tens of thousands of residents were displaced, thousands of structures were destroyed, and large areas of the foothills and coast sustained severe damage. Wildfire impacts extend far beyond the initial blaze, with social factors shaping how and when communities evacuate and recover.
 
 This analysis explores environmental and social impacts of the 2025 Eaton and Palisades fires through data exploration, visualization of fire scars in true color and false color imagery, and exploration of social factors within the fire perimeters. The analysis is separated into two parts:
 
 **Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery:** This section uses fire perimeter data [@eaton-perimeter] and Landsat 8 satellite surface reflectance data [@landsat] to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.
 
-**Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:** This section uses fire perimeter data [@eaton-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare an environmental justice indicator across the fire areas.
+**Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:** This section uses fire perimeter data [@palisades-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare an environmental justice indicator across the fire areas.
 
 For additional information on this analysis, refer to the [GitHub repository](https://github.com/pr-scilla/eaton-and-palisades-fire-analysis) for this project.
 
 ## Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery
 
+### About
+
+This section details the workflow for visualizing the Eaton and Palisades fire scars using Landsat 8 satellite reflectance data and recorded fire perimeters. Appropriate visualization of fire scars enables researchers, land managers, and disaster service workers to pinpoint high-risk areas and guide recovery efforts. False color imagery uses satellite data to assign infrared bands to visible colors to highlight vegetation health, fire scars, and burn severity. 
+
+### Highlights
+
+- Data exploration and data manipulation of Eaton and Palisades GeoDataFrame fire perimeter data using the GeoPandas library
+
+- Exploring and wrangling Landsat Collection 2 Level-2 raster data using xarray and rioxarray libraries
+
+- Visualizing remote sensing data through map creation and false color imagery
+
+### Data Sources
+
+**Eaton and Palisades Fire Perimeter Data**
+
+The perimeter shapefiles for the 2025 Eaton and Palisades fires were accessed through the [County of Los Angeles Open Data](https://data.lacounty.gov/) portal [@eaton-perimeter]. The County of Los Angeles Open Data site provides a wide range of open access data prepared by the County and shared to promote transparency, accountability, and community engagement. The County of Los Angeles credits [CAL FIRE's Historical Fire Perimeter Dataset](https://www.arcgis.com/home/item.html?id=c3c10388e3b24cec8a954ba10458039d#overview) as the original source for their Eaton and Palisades fire perimeter data. 
+
+
+**Landsat Collection 2 Level-2 Data**
+
+This assignment utilizes Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data collected by the Landsat 8 satellite, which has been simplified to include red, green, blue, near-infrared and shortwave infrared bands. The Landsat data were retrieved from the Microsoft Planetary Computer data catalog and clipped to an area surrounding the 2025 Eaton and Palisades fire perimeters by the EDS 220 instructing team. Data were accessed through the EDS 2020 course shared [Google Drive](https://drive.google.com/drive/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP).
+
+### Data Analysis Workflow
+
+#### Import Libraries
+
+The following libraries are used to wrangle the data and visualize the Eaton and Palisades fire scars:
+```{python}
+# Import libraries
+
+# Libraries used for data manipulation
+import numpy as np                  
+import pandas as pd               
+
+# Library used for working with fire perimeter data
+import geopandas as gpd              
+
+# Libraries used for working with Landsat data
+import xarray as xr                  
+import rioxarray as rioxr            
+
+# Libraries used for visualizations
+import matplotlib.pyplot as plt   
+from matplotlib.patches import Patch # For creating custom map legends
+
+# Set display settings to show all columns
+pd.set_option("display.max.columns", None)
+```
+
+#### Eaton and Palisades Fire Perimeter Exploration
+
+The first step in the workflow involves importing the Eaton and Palisades fire perimeter data and performing preliminary exploration.
+
+Before working with geospatial data, it is important to understand which coordinate reference system (CRS) is used, and whether that CRS is geographic (uses angular units, such as degrees) or projected (uses linear units, such as meters).
+```{python}
+# Load Eaton and Palisades perimeters
+eaton = gpd.read_file('data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp')
+
+palisades = gpd.read_file('data/Palisades_Perimeter_20250121/Palisades_Perimieter_20250121.shp')
+
+# Verify that CRSs match
+assert eaton.crs == palisades.crs
+
+# Explore the Eaton and Palisades fire perimeter data
+df = [eaton, palisades]
+fire = ["Eaton", "Palisades"]
+
+for data, name in zip(df, fire):
+    # Check if CRS is geographic or projected
+    if data.crs.is_geographic == True:
+        print(f"The {name} perimeter data utilizes a geographic CRS")
+        print(f"The CRS of the {name} perimeter is: {data.crs}")
+    elif data.crs.is_projected == True:
+        print(f"The {name} perimeter data utilizes a projected CRS")
+        print(f"The CRS of the fire perimeter is: {data.crs}")
+    else:
+        print(f"No CRS associated with {name} data")
+
+    print(f"The type of geometry in the {name} perimeter data is: {data.geom_type}")
+    print(f"There are {data.shape[0]} rows and {data.shape[1]} columns in the {name} GeoDataFrame.")
+    print("\n")
+```
+
+Let's explore the column names and data types in the Eaton and Palisades fire perimeter GeoDataFrames:
+```{python}
+# Examine column names and information in perimeter dataframes
+print(f"Eaton perimeter dataframe\n{eaton.info()}")
+print(f"Palisades perimeter dataframe\n{palisades.info()}")
+```
+
+Finally, visualizing the data will provide insight on the expected shapes of the perimeters for when they are used later in this analysis.
+
+```{python}
+#| code-fold: true
+# Visualize the Eaton and Palisades fire polygons
+
+fig, ax = plt.subplots(1, 1, figsize=(10, 10))
+
+# Add Eaton fire perimeter
+eaton.plot(ax=ax, color='orange', edgecolor='darkorange',
+                     linewidth=2, label='Eaton perimeter')
+
+# Add Palisades fire perimeter
+palisades.plot(ax=ax, color='red', edgecolor='darkred',
+               linewidth=2, label='Palisades perimeter')
+
+# Create patches corresponding to Eaton and Palisades polygons to appear in legend
+perimeters = [Patch(facecolor='orange', edgecolor='darkorange', 
+                         label='Eaton Perimeter'),
+               Patch(facecolor='red', edgecolor= 'darkred',
+                         label='Palisades Perimeter')]
+
+
+ax.set_title('Eaton and Palisades Fire Perimeters, January 2025')
+ax.legend(handles = perimeters, loc = 'lower right') # Add legend
+ax.axis('off') # Remove axis labels
+plt.tight_layout()
+
+plt.show()
+
+```
+
+**Summary of Eaton and Palisades Fire Perimeter Data:**
+
+- The Eaton and Palisades fire perimeter data use the EPSG:4269 coordinate reference system, which is geographic (uses latitude and longitude coordinates in degrees). The fire perimeter geometries are multipolygons.
+
+- The fire perimeter GeoDataFrames contain columns describing attributes of each perimeter, including the year, state, agency, fire name, and details on fire sizes. Four of the columns contain missing values, however they do not contain information relevant to the analysis.
+
+### Eaton and Palisades Fire Perimeters Mapped Over False Color Imagery
+
+
 ## Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters
+
+### About
+
+### Highlights
+
+### Data Sources
 
 ## Acknowledgements
 
