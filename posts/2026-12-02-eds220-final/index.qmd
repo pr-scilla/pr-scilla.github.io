@@ -6,9 +6,8 @@ categories: [Fire, Social Dimensions, Python, MEDS]
 bibliography: references.bib
 citation:
     url: https://pr-scilla.github.io/posts/2026-12-02-eds220-final/
-#image: add image file to 2026-12-02-eds220-final folder 
+image: eaton_fire.png
 draft: true
-draft-mode: unlinked
 ---
 
 # Eaton and Palisades Fires: Fire Scars and Social Considerations
@@ -422,6 +421,12 @@ print(f"The CRS of the EJI data is: {eji.crs}")
 ```
 
 ### Spatially Joining and Clipping Perimeter and Environmental Justice Indicator Data
+
+There are 9,109 rows in the EJI GeoDataFrame, one for each U.S. census tract in California. We are only interested in communities impacted by the Eaton and Palisades fires, so only census tracts that overlap with the fire boundaries will be included in this analysis. The following geospatial methods for extracting relevant census tract information will be explored:
+
+- **Spatially joining:** Keep entire census tracts where any part of their associated geometry intersects the fire perimeters. The original extent of each census tract is kept intact.
+
+- **Clipping:** Keep only the areas of census tracts where their associated geometry is inside the fire perimeters. Census tract geometries will be trimmed to the extent of the fire perimeters. 
 
 ### Fire Perimeters Visualized Over a Basemap of Los Angeles
 
