@@ -7,7 +7,6 @@ bibliography: references.bib
 citation:
     url: https://pr-scilla.github.io/posts/2026-12-02-eds220-final/
 image: eaton_fire.png
-#draft: true
 ---
 
 # Eaton and Palisades Fires: Fire Scars and Social Considerations
