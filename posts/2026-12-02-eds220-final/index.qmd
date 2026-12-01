@@ -23,7 +23,7 @@ This analysis explores environmental and social impacts of the 2025 Eaton and Pa
 
 This section uses fire perimeter data [@fire-perimeter] and Landsat 8 satellite surface reflectance data [@landsat] to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.
 
-**Part 2: Comparing Percentage of Residents Experiencing Poverty In the Eaton and Palisades Perimeters:** 
+**Part 2: Comparing Percentage of Residents Experiencing Poverty In the Eaton and Palisades Fire Areas:** 
 
 This section uses fire perimeter data [@fire-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare the percentile rank of the percentage of residents below the 200% poverty line across the fire areas.
 
@@ -300,7 +300,7 @@ plt.show()
 The above map shows the perimeters of the Eaton and Palisades fires overlaying false color imagery of the Los Angeles area. In false color imagery, shortwave infrared is mapped to the red visual spectrum, near infrared is mapped to green, and red is mapped to blue. Burn scars appear bright orange-red in false color imagery. As shown in the map, the orange-red areas that experienced the Eaton and Palisades fires contrast strongly with the surrounding green areas, making the burn scars readily apparent in false color. 
 
 
-## Part 2: Comparing Percentage of Residents Experiencing Poverty In the Eaton and Palisades Perimeters
+## Part 2: Comparing Percentage of Residents Experiencing Poverty In the Eaton and Palisades Fire Areas
 
 ### About
 
@@ -563,11 +563,115 @@ Clipping the EJI Census data to the Eaton and Palisades fire areas trimmed the C
 
 **Spatially Joining vs. Clipping: Which Method to Choose?**
 
+| Method | Description | Pros | Cons |
+|-----|-----|-----|-----|
+| Spatial Join | Keeps entire extent of Census tracts where any portion of their associated geometry intersects fire perimeters. All EJI data associated with each tract is preserved. | Accurately depicts what the EJI data represents (entire Census tracts). | Overestimates areas directly impacted by the wildfires.  |
+| Clipping  | Only keeps portion of Census tracts where their associated geometry is inside the fire perimeters. All EJI data associated with each tract is preserved. | Precisely shows what areas were directly impacted by the wildfires. | Does not accurately depict what the EJI data represents (entire Census tracts). |
+
+For the purposes of this analysis, spatially joined data will be used. Since the EJI data for whole Census tracts is preserved in both spatially joined and clipped data, using spatially joined data will give a more accurate depiction of what the data represents when visualizing the residents experiencing poverty in the Eaton and Palisades fire areas. 
+
+```{python}
+# Save copies of spatially joined data
+palisades_eji_tracts = palisades_join.copy()
+eaton_eji_tracts = eaton_join.copy()
+```
+
 ### Fire Perimeters Visualized Over a Basemap of Los Angeles
+
+Before visualizing the residents experiencing poverty in the Eaton and Palisades fire areas, let's map the fire perimeters over a basemap of Los Angeles to understand their geographic positions relative to each other.
+
+```{python}
+#| code-fold: true
+#| code-summary: "Visualize Fire Perimeters In Los Angeles"
+fig, ax = plt.subplots(1, 1, figsize=(10, 5))
+
+# Add Palsiades perimeter
+palisades.plot(ax=ax, color='#ffae00', alpha=0.4, edgecolor='#9f5903',
+           linewidth=1.5, linestyle ='--')
+
+# Add Eaton perimeter
+eaton.plot(ax=ax, color='#FF002F', alpha=0.4, edgecolor='#5a0011',
+           linewidth=1.5, linestyle ='--')
+
+# Create patches corresponding to perimeters to assign to legend
+
+perimeter_legend = [Patch(facecolor = '#ffae00', edgecolor = '#9f5903',
+                          linestyle = '--', label='Palisades fire perimeter'),
+                    Patch(facecolor = '#FF002F', edgecolor = '#5a0011',
+                          linestyle = '--', label='Eaton fire perimeter')]
+
+# Add legend
+
+ax.legend(handles = perimeter_legend, loc = 'upper left')
+
+# Add Los Angeles basemap
+ctx.add_basemap(ax, crs=palisades.crs, source=ctx.providers.Esri.WorldStreetMap)
+
+ax.set_title('Palisades and Eaton Fire Perimeters, Los Angeles, CA January 2025')
+ax.axis('off')
+plt.tight_layout()
+
+plt.show()
+```
 
 ### Residents Experiencing Poverty in Fire Areas Visualized
 
+```{python}
+#| code-fold: true
+#| code-summary: "Visualize Residents Experiencing Poverty in Fire Areas"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 5))
+
+# Save percent rank of the percent of persons experiencing poverty variable
+eji_variable = 'EPL_POV200'
+
+# Common min/max for legend range
+vmin = min(palisades_eji_tracts[eji_variable].min(), eaton_eji_tracts[eji_variable].min())
+vmax = max(palisades_eji_tracts[eji_variable].max(), eaton_eji_tracts[eji_variable].max())
+
+# Add Palisades Census tracts to first axis
+palisades_eji_tracts.plot(
+    column=eji_variable,
+    cmap='YlOrRd',
+    vmin=vmin, vmax=vmax,
+    legend=False,
+    ax=ax1,
+)
+# Add Palisades fire perimeter
+palisades.boundary.plot(ax=ax1, color='#4b4b4b', linewidth=2, linestyle='--')
+ax1.set_title('Palisades Fire Area')
+ax1.axis('off')
+
+# Add Eaton Census tracts to second axis
+eaton_eji_tracts.plot(
+    column=eji_variable,
+    cmap='YlOrRd',
+    vmin=vmin, vmax=vmax,
+    legend=False,
+    ax=ax2,
+)
+# Add Eaton fire perimeter
+eaton.boundary.plot(ax=ax2, color='#4b4b4b', linewidth=2, linestyle='--')
+ax2.set_title('Eaton Fire Area')
+ax2.axis('off')
+
+# Add title
+fig.suptitle('Income Below 200% Federal Poverty Level (Percentile) in Census Tracts Impacted by Fire')
+
+# Add shared colorbar
+sm = plt.cm.ScalarMappable(cmap='YlOrRd', norm=plt.Normalize(vmin=vmin, vmax=vmax))
+cbar_ax = fig.add_axes([0.25, 0.08, 0.5, 0.02]) 
+cbar = fig.colorbar(sm, cax=cbar_ax, orientation='horizontal')
+cbar.set_label('Income Below 200% Federal Poverty Level Percentile (0 = lowest, 1 = highest)')
+
+plt.show()
+```
+
 **Figure Description:**
+
+Orange to dark red Census tracts represent the 50th to 100th percentiles for residents with income below 200% of the federal poverty level, while lighter yellow and yellow-orange shades indicate lower poverty rates. This visualization highlights disparities between the two fire zones, showing overall lower poverty levels in the Palisades fire area compared to the Eaton fire area. 
+
+The Eaton fire burned through areas with higher concentrations of residents experiencing poverty, pointing to greater potential challenges in accessing evacuation, temporary housing, and long-term recovery resources relative to the Palisades area.
 
 ## Acknowledgements
 
