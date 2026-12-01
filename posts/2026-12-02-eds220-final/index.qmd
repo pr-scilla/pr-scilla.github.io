@@ -8,6 +8,7 @@ citation:
     url: https://pr-scilla.github.io/posts/2026-12-02-eds220-final/
 #image: add image file to 2026-12-02-eds220-final folder 
 draft: true
+draft-mode: unlinked
 ---
 
 # Eaton and Palisades Fires: Fire Scars and Social Considerations
@@ -18,7 +19,7 @@ This analysis explores environmental and social impacts of the 2025 Eaton and Pa
 
 **Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery:** This section uses fire perimeter data [@eaton-perimeter] and Landsat 8 satellite surface reflectance data [@landsat] to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.
 
-**Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:** This section uses fire perimeter data [@eaton-perimeter] and Environmental Justice Index (EJI) data [@EJI] from the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR) to compare an environmental justice indicator across the fire areas.
+**Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:** This section uses fire perimeter data [@eaton-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare an environmental justice indicator across the fire areas.
 
 For additional information on this analysis, refer to the [GitHub repository](https://github.com/pr-scilla/eaton-and-palisades-fire-analysis) for this project.
 
