@@ -535,7 +535,7 @@ print(f"Clipping the EJI data to the Eaton fire area kept {len(eaton_clip)} Cens
 #| code-summary: "Visualize Clipped Data"
 
 # Create plot with two axes
-fig, axes = plt.subplots(1, 2, figsize=(10, 10))
+fig, axes = plt.subplots(1, 2, figsize=(10, 5))
 
 # Add Palisades clipped Census tracts to first axis
 palisades_clip.plot(ax=axes[0], color='#ffae00', edgecolor='#9f5903', alpha = 0.5, linewidth=0.5)
@@ -559,7 +559,7 @@ plt.show()
 
 **Figure Description:**
 
-Clipping the EJI Census 
+Clipping the EJI Census data to the Eaton and Palisades fire areas trimmed the Census tract geometries to the extent of the fire boundaries.
 
 **Spatially Joining vs. Clipping: Which Method to Choose?**
 
