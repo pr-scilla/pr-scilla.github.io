@@ -1,6 +1,6 @@
 ---
 title: "Eaton and Palisades Fires: Fire Scars and Social Considerations"
-description: "Visualizing landscape fire scars and social factors in areas impacted by the 2025 Eaton and Palisades fires"
+description: "Visualizing landscape fire scars and social vulnerability indicators in areas impacted by the 2025 Eaton and Palisades fires"
 date: 12-2-2026
 categories: [Fire, Social Dimensions, Python, MEDS]
 bibliography: references.bib
@@ -22,11 +22,11 @@ This analysis explores environmental and social impacts of the 2025 Eaton and Pa
 
 **Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery:** 
 
-This section uses fire perimeter data [@eaton-perimeter] and Landsat 8 satellite surface reflectance data [@landsat] to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.
+This section uses fire perimeter data [@fire-perimeter] and Landsat 8 satellite surface reflectance data [@landsat] to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.
 
-**Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:** 
+**Part 2: Comparing Percentage of Residents Experiencing Poverty In the Eaton and Palisades Perimeters:** 
 
-This section uses fire perimeter data [@palisades-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare an environmental justice indicator across the fire areas.
+This section uses fire perimeter data [@fire-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare the percentage of residents below the 200% poverty line across the fire areas.
 
 For additional information on this analysis, refer to the [GitHub repository](https://github.com/pr-scilla/eaton-and-palisades-fire-analysis) for this project.
 
@@ -48,12 +48,12 @@ This section details the workflow for visualizing the Eaton and Palisades fire s
 
 **Eaton and Palisades Fire Perimeter Data**
 
-The perimeter shapefiles for the 2025 Eaton and Palisades fires were accessed through the [County of Los Angeles Open Data](https://data.lacounty.gov/) portal [@eaton-perimeter]. The County of Los Angeles Open Data site provides a wide range of open access data prepared by the County and shared to promote transparency, accountability, and community engagement. The County of Los Angeles credits [CAL FIRE's Historical Fire Perimeter Dataset](https://www.arcgis.com/home/item.html?id=c3c10388e3b24cec8a954ba10458039d#overview) as the original source for their Eaton and Palisades fire perimeter data. 
+The perimeter shapefiles for the 2025 Eaton and Palisades fires were accessed through the [County of Los Angeles Open Data](https://data.lacounty.gov/) portal [@fire-perimeter]. The County of Los Angeles Open Data site provides a wide range of open access data prepared by the County and shared to promote transparency, accountability, and community engagement. The County of Los Angeles credits [CAL FIRE's Historical Fire Perimeter Dataset](https://www.arcgis.com/home/item.html?id=c3c10388e3b24cec8a954ba10458039d#overview) as the original source for their Eaton and Palisades fire perimeter data. 
 
 
 **Landsat Collection 2 Level-2 Data**
 
-This assignment utilizes Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data collected by the Landsat 8 satellite, which has been simplified to include red, green, blue, near-infrared and shortwave infrared bands. The Landsat data were retrieved from the Microsoft Planetary Computer data catalog and clipped to an area surrounding the 2025 Eaton and Palisades fire perimeters by the EDS 220 instructing team. Data were accessed through the EDS 2020 course shared [Google Drive](https://drive.google.com/drive/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP).
+This analysis utilizes Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data collected by the Landsat 8 satellite, which has been simplified to include red, green, blue, near-infrared and shortwave infrared bands. The Landsat data were retrieved from the Microsoft Planetary Computer data catalog and clipped to an area surrounding the 2025 Eaton and Palisades fire perimeters by the EDS 220 instructing team. Data were accessed through the EDS 2020 course shared [Google Drive](https://drive.google.com/drive/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP).
 
 ### Data Exploration
 
@@ -167,7 +167,7 @@ plt.show()
 
 Next, let's import the Landsat surface reflectance data for the Los Angeles area and perform preliminary exploration.
 
-Opening the dataset allows us to explore its attributes.
+Opening the dataset allows us to explore its features.
 
 ```{python}
 # Open landsat dataset
@@ -235,9 +235,9 @@ landsat_geo[['red', 'green', 'blue']].to_dataarray().fillna(0).plot.imshow(robus
 
 After replacing `nan` values with zero and adjusting the scale, we are able to visualize the true color imagery of the Los Angeles area. 
 
-The `nan` values in the blue and green bands were unable to be visualized. This issue was resolved by setting `nan` values to zero using `.fillna(0)`.
+- The `nan` values in the blue and green bands were initially unable to be visualized. This issue was resolved by setting `nan` values to zero using `.fillna(0)`.
 
-For our scale, the `robust` parameter in `.plot.imshow()` defaults to `False`, which uses the minimum and maximum values for determining the colormap range. By setting `robust` to `True`, extreme values were ignored and the colormap range was computed using 2nd and 98th percentiles instead, which allowed the data to be visualized.
+- For our scale, the `robust` parameter in `.plot.imshow()` defaults to `False`, which uses the minimum and maximum values for determining the colormap range. By setting `robust` to `True`, extreme values were ignored and the colormap range was computed using 2nd and 98th percentiles instead, which allowed the data to be visualized.
 
 This true color image is limited in its utility. The Eaton and Palisades fire scars are only faintly visible and are difficult to distinguish from the surrounding landscape. Let's look at the false color imagery of the Los Angeles area to get a clearer picture of the extent of the fire scars.
 
@@ -254,7 +254,7 @@ landsat_geo[['swir22', 'nir08', 'red']].to_dataarray().plot.imshow(robust=True)
 
 ```{python}
 #| code-fold: true
-#| code-summary: "Update Fire Perimeter CRS's"
+#| code-summary: "Update Fire Perimeter CRSs"
 for fire in [eaton, palisades]:
     fire.to_crs(landsat_geo.rio.crs, inplace=True) # Update fire perimeter dataframe CRS
     assert fire.crs == landsat_geo.rio.crs
@@ -301,14 +301,132 @@ plt.show()
 The above map shows the perimeters of the Eaton and Palisades fires overlaying false color imagery of the Los Angeles area. In false color imagery, shortwave infrared is mapped to the red visual spectrum, near infrared is mapped to green, and red is mapped to blue. Burn scars appear bright orange-red in false color imagery. As shown in the map, the orange-red areas that experienced the Eaton and Palisades fires contrast strongly with the surrounding green areas, making the burn scars readily apparent in false color. 
 
 
-## Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters
+## Part 2: Comparing Percentage of Residents Experiencing Poverty In the Eaton and Palisades Perimeters
 
 ### About
 
+The impacts of wildfires extend far beyond burned areas themselves: social factors shape communities' access to evacuation resources, temporary housing, and recovery efforts. This section of the analysis combines the Eaton and Palisades fire perimeter data with poverty data (percentage of residents below the 200% poverty line) to examine fire impact disparities between the two areas. 
+
 ### Highlights
+
+- Exploring metadata contained in the Environmental Justice Indicator data dictionary
+
+- Spatially joining and clipping fire perimeter and Environmental Justice Indicator census tract data using GeoPandas library methods
+
+- Visualizing and comparing the percentile rank of the percentage of residents experiencing poverty between the Eaton and Palisades fire areas
 
 ### Data Sources
 
+**Environmental Justice Index Data**
+
+The Environmental Justics Index (EJI) is a place-based tool designed to measure the cumulative impacts of environmental burden through the lens of human health and health equity in the United States [@EJI]. The EJI ranks U.S. census tracts across 36 factors spanning three modules: social vulnerability (demographics, socioeconomic status, and housing), environmental burden (pollution, hazardous sites, and infrastructure), and health vulnerability (pre-existing chronic disease). This analysis utilizes 2024 EJI data for California in the geodatabase format and the data dictionary describing each variable. Values of -999 in the EJI data indicate that no data is available. These will be addressed in the analysis.
+
+
+**Eaton and Palisades Fire Perimeter Data**
+
+The perimeter shapefiles for the 2025 Eaton and Palisades fires are the same as those used in [Part 1](#part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery) of this analysis. The perimeter shapefiles were sourced from the [County of Los Angeles Open Data](https://data.lacounty.gov/) portal [@fire-perimeter]. 
+
+### Import Libraries
+In addition to the libraries used in Part 1, the following library is used in this analysis:
+```{python}
+# Library used to access basemaps
+import contextily as ctx
+```
+
+### Environmental Justice Indicator Metadata Exploration
+
+To access information on the variables in the Environmental Justice Indicator data, let's open the metadata data dictionary.
+```{python}
+# Open data dictionary
+eji_dictionary = pd.read_csv('data/EJI_2024_California_GDB/EJI_2024_California/EJI_DATADICTIONARY_2024.csv',
+                             skiprows=1, # Column names are in 2nd row of dataset: skip 1st row
+                             encoding='cp1252') # cp1252 indicates Windows text encoding
+
+# Examine column names and information on eji_dictionary
+print(eji_dictionary.info())
+
+# View first 3 rows of dictionary
+eji_dictionary.head(3) 
+```
+
+**Summary of the Environmental Justice Indicator Metadata:**
+
+- The data dictionary is a dataframe with 8 rows and 170 columns. There are no missing values.
+
+- Each row of the data dictionary provides information on an EJI variable, including the variable name, description, which module the variable belongs to (social vulnerability, environmental burden, or health vulnerability), which module domain the variable belongs to, the data source for the variable, and associated notes.
+
+**Social Vulnerability Indicators**
+
+For the purposes of this analysis, we are interested in how social factors may shape the impact of wildfire on communities. Let's filter the data dictionary to show variables in the social vulnerability module:
+
+```{python}
+# Clean 2024 Variable Names 
+eji_dictionary['2024 VARIABLE NAME'] = eji_dictionary['2024 VARIABLE NAME'].str.strip() 
+
+# Constrain maximum width of columns so 2024 Variable Description does not force other columns out of view
+pd.set_option('display.max_colwidth', 120) 
+
+# Filter to variables from social vulnerability module
+eji_dictionary.loc[eji_dictionary['MODULE'] == 'SVM', ['2024 VARIABLE NAME', '2024 VARIABLE DESCRIPTION', 'DOMAIN']]
+``` 
+
+Several social vulnerability indicators have the potential to impact a community's access to wildfire relief resources. For this analysis, we will examine the `EPL_POV200` indicator.
+
+|Indicator| Description | Potential Impacts |
+|------|------|------|
+| `EPL_POV200`     |  Percentile rank of the percentage of persons with income below 200% of federal poverty level    | Safeguarding housing and possessions against fire can be costly or inaccessible. Residents experiencing poverty may lack access to reliable transportation for evacuation. Access to temporary housing may be limited or unavailable. Recovering destroyed personal property and housing after a fire can be costly. |
+
+### Data Exploration
+
+For this analysis, we will spatially join and clip the Environmental Justice Indicator census tract data and the Eaton and Palisades fire perimeter data. Let's load and explore the data to ensure successful spatial operations can be preformed later in the analysis.
+
+```{python}
+# Load Eaton and Palisades perimeters
+eaton = gpd.read_file('data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp')
+
+palisades = gpd.read_file('data/Palisades_Perimeter_20250121/Palisades_Perimieter_20250121.shp')
+
+# Load EJI data
+
+eji = gpd.read_file('data/EJI_2024_California_GDB/EJI_2024_California/EJI_2024_California.gdb')
+
+# Explore perimeter and EJI data
+df = [eaton, palisades, eji]
+names = ["Eaton", "Palisades", "EJI"]
+
+for data, name in zip(df, names):
+    # Check if CRS is geographic or projected
+    if data.crs.is_geographic == True:
+        print(f"The {name} data utilizes a geographic CRS")
+        print(f"The CRS of the {name} data is: {data.crs}")
+    elif data.crs.is_projected == True:
+        print(f"The {name} data utilizes a projected CRS")
+        print(f"The CRS of the data is: {data.crs}")
+    else:
+        print(f"No CRS associated with {name} data")
+
+    print(f"The type of geometry in the {name} data is: {data.geom_type}")
+    print(f"There are {data.shape[0]} rows and {data.shape[1]} columns in the {name} GeoDataFrame.")
+    print("\n")
+```
+
+The EJI data uses an Albers Equal Area projection, while the Eaton and Palisades fire perimeter data use the EPSG:4269 geographic CRS. To join and clip spatial data, all GeoDataFrames will need to share the same CRS. The EJI data will be reprojected to the EPSG:4269 CRS.
+
+```{python}
+# Reproject EJI to EPSG:4269 CRS
+eji = eji.to_crs('EPSG:4269')
+
+print(f"The CRS of the EJI data is: {eji.crs}")
+```
+
+### Spatially Joining and Clipping Perimeter and Environmental Justice Indicator Data
+
+### Fire Perimeters Visualized Over a Basemap of Los Angeles
+
+### Residents Experiencing Poverty in Fire Areas Visualized
+
+**Figure Description:**
+
 ## Acknowledgements
 
-This analysis was performed as part of the final project for [EDS 220 - Working with Environmental Datasets](https://meds-eds-220.github.io/), taught by [Carmen Galaz García](https://github.com/carmengg). Code for this projects is based on homework and discussion section exercises from this course.
+This analysis was performed as part of the final project for [EDS 220 - Working with Environmental Datasets](https://meds-eds-220.github.io/), taught by [Carmen Galaz García](https://github.com/carmengg). Code for this projects is based on homework and discussion section exercises from the course.
