@@ -20,9 +20,13 @@ The January 2025 Eaton and Palisades fires consumed more than 38,000 acres of Lo
 
 This analysis explores environmental and social impacts of the 2025 Eaton and Palisades fires through data exploration, visualization of fire scars in true color and false color imagery, and exploration of social factors within the fire perimeters. The analysis is separated into two parts:
 
-**Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery:** This section uses fire perimeter data [@eaton-perimeter] and Landsat 8 satellite surface reflectance data [@landsat] to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.
+**Part 1: Visualizing Eaton and Palisades Fire Scars In True Color and False Color Imagery:** 
 
-**Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:** This section uses fire perimeter data [@palisades-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare an environmental justice indicator across the fire areas.
+This section uses fire perimeter data [@eaton-perimeter] and Landsat 8 satellite surface reflectance data [@landsat] to visualize the areas impacted by the Eaton and Palisades fires in true and false color imagery.
+
+**Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters:** 
+
+This section uses fire perimeter data [@palisades-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare an environmental justice indicator across the fire areas.
 
 For additional information on this analysis, refer to the [GitHub repository](https://github.com/pr-scilla/eaton-and-palisades-fire-analysis) for this project.
 
@@ -51,7 +55,7 @@ The perimeter shapefiles for the 2025 Eaton and Palisades fires were accessed th
 
 This assignment utilizes Landsat Collection 2 Level-2 atmospherically corrected surface reflectance data collected by the Landsat 8 satellite, which has been simplified to include red, green, blue, near-infrared and shortwave infrared bands. The Landsat data were retrieved from the Microsoft Planetary Computer data catalog and clipped to an area surrounding the 2025 Eaton and Palisades fire perimeters by the EDS 220 instructing team. Data were accessed through the EDS 2020 course shared [Google Drive](https://drive.google.com/drive/folders/1USqhiMLyN8GE05B8WJmHabviJGnmAsLP).
 
-### Data Analysis Workflow
+### Data Exploration
 
 #### Import Libraries
 
@@ -80,7 +84,7 @@ pd.set_option("display.max.columns", None)
 
 #### Eaton and Palisades Fire Perimeter Exploration
 
-The first step in the workflow involves importing the Eaton and Palisades fire perimeter data and performing preliminary exploration.
+First, let's import the Eaton and Palisades fire perimeter data and perform preliminary exploration.
 
 Before working with geospatial data, it is important to understand which coordinate reference system (CRS) is used, and whether that CRS is geographic (uses angular units, such as degrees) or projected (uses linear units, such as meters).
 ```{python}
@@ -112,17 +116,19 @@ for data, name in zip(df, fire):
     print("\n")
 ```
 
-Let's explore the column names and data types in the Eaton and Palisades fire perimeter GeoDataFrames:
+Let's explore the column names and data types in the Eaton and Palisades fire perimeter GeoDataFrames.
 ```{python}
 # Examine column names and information in perimeter dataframes
 print(f"Eaton perimeter dataframe\n{eaton.info()}")
 print(f"Palisades perimeter dataframe\n{palisades.info()}")
 ```
 
-Finally, visualizing the data will provide insight on the expected shapes of the perimeters for when they are used later in this analysis.
+Finally, visualizing the data provides insight on the expected shapes of the perimeters for when they are used later in this analysis.
 
 ```{python}
 #| code-fold: true
+#| code-summary: "Plot Eaton and Palisades Perimeter Polygons"
+
 # Visualize the Eaton and Palisades fire polygons
 
 fig, ax = plt.subplots(1, 1, figsize=(10, 10))
@@ -155,9 +161,144 @@ plt.show()
 
 - The Eaton and Palisades fire perimeter data use the EPSG:4269 coordinate reference system, which is geographic (uses latitude and longitude coordinates in degrees). The fire perimeter geometries are multipolygons.
 
-- The fire perimeter GeoDataFrames contain columns describing attributes of each perimeter, including the year, state, agency, fire name, and details on fire sizes. Four of the columns contain missing values, however they do not contain information relevant to the analysis.
+- The fire perimeter GeoDataFrames contain columns describing several attributes of each perimeter, including the year, state, agency, fire name, and details on fire sizes. Four of the columns contain missing values, however they do not contain information relevant to the analysis.
+
+#### Landsat Surface Reflectance Data Exploration
+
+Next, let's import the Landsat surface reflectance data for the Los Angeles area and perform preliminary exploration.
+
+Opening the dataset allows us to explore its attributes.
+
+```{python}
+# Open landsat dataset
+landsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')
+
+landsat
+```
+
+**Summary of Landsat Data:**
+
+- **Variables:** The variables of the landsat xarray are the light bands red, green, blue, nir80 (near infrared) and swir22 (shortwave infrared), stored as floats. The variable `spatial_ref` is referenced in the grid mapping of the light band variables and includes spatial reference information. 
+
+- **Dimensions:** There are two dimensions: (y: 1418, x: 2742)
+
+- **Coordinates:** There are three coordinates listed in the xarray: y, x, and time (datetime). The y and x coordinates utilize the EPSG:32611 CRS, which is a projected coordinate system with meters as units. The landsat data has a 30 meter resolution.
+
+#### Restore Landsat Data Geospatial Information
+
+```{python}
+# Print CRS of landsat data
+print("The CRS of the landsat data is: ", landsat.rio.crs)
+```
+
+The Landsat data does not have recognizable associated geospatial information when imported with `xarray`. The CRS can be recovered by assigning the CRS from the landsat variable `spatial_ref` back to the landsat xarray.DataArray using `rio.write_crs` from the `rioxarray` library.
+
+```{python}
+# Recover geospatial information by assigning CRS from spatial_ref variable to xarray
+landsat_geo = landsat.rio.write_crs(landsat['spatial_ref'].crs_wkt)
+
+print(f"The recovered CRS of the landsat data is: {landsat_geo.rio.crs}")
+```
+
+The CRS of the landsat data is different from the CRS of the fire perimeter data. This will be addressed when creating the false color imagery map later in the analysis. 
+
+### Eaton and Palisades Fires Visualized with True Color Imagery
+
+First, let's visualize the Landsat surface reflectance data for the Los Angeles area using true color imagery.
+
+```{python}
+#| warning: false
+# Create DataArray of red, green, and blue Landsat bands and plot
+landsat_geo[['red', 'green', 'blue']].to_dataarray().plot.imshow()
+```
+
+The first attempt produced a blank figure. To create a true color image, a couple of warnings need to be resolved by working through the following:
+
+- Identify which bands have `nan` values
+
+- Replace `nan` values in the landsat data with 0. `nan` values can be set to zero by including the `.fillna(0)` method in the code.
+
+- Adjust the scale used for plotting the bands. This can be resolved by adjusting the `robust` parameter in `.plot.imshow()` to `True`.
+
+```{python}
+# Identify nan values
+for band in ['red', 'blue', 'green']:
+    print(f"NaN values in {band} band? {landsat_geo[band].isnull().any().item()}")
+```
+
+The blue and green bands were our culprits. The code will be updated to replace `nan` values with 0 and the scale used for plotting the bands will be adjusted.
+
+```{python}
+# Replace nan values with zero, adjust scale, and plot
+landsat_geo[['red', 'green', 'blue']].to_dataarray().fillna(0).plot.imshow(robust=True)
+```
+
+After replacing `nan` values with zero and adjusting the scale, we are able to visualize the true color imagery of the Los Angeles area. 
+
+The `nan` values in the blue and green bands were unable to be visualized. This issue was resolved by setting `nan` values to zero using `.fillna(0)`.
+
+For our scale, the `robust` parameter in `.plot.imshow()` defaults to `False`, which uses the minimum and maximum values for determining the colormap range. By setting `robust` to `True`, extreme values were ignored and the colormap range was computed using 2nd and 98th percentiles instead, which allowed the data to be visualized.
+
+This true color image is limited in its utility. The Eaton and Palisades fire scars are only faintly visible and are difficult to distinguish from the surrounding landscape. Let's look at the false color imagery of the Los Angeles area to get a clearer picture of the extent of the fire scars.
+
+### Eaton and Palisades Fires Visualized with False Color Imagery
+
+To highlight the Eaton and Palisades fire scars using false color imagery, short-wave infrared radiation will be assigned to red, near infrared to green, and red to blue.
+
+```{python}
+# Create DataArray of infrared, near infrared, and red Landsat bands and plot
+landsat_geo[['swir22', 'nir08', 'red']].to_dataarray().plot.imshow(robust=True)
+```
 
 ### Eaton and Palisades Fire Perimeters Mapped Over False Color Imagery
+
+```{python}
+#| code-fold: true
+#| code-summary: "Update Fire Perimeter CRS's"
+for fire in [eaton, palisades]:
+    fire.to_crs(landsat_geo.rio.crs, inplace=True) # Update fire perimeter dataframe CRS
+    assert fire.crs == landsat_geo.rio.crs
+```
+```{python}
+#| code-fold: true
+#| code-summary: "Map Perimeters Over False Color Imagery"
+# Visualize the Eaton and Palisades fire burn scars
+
+fig, ax = plt.subplots(1, 1, figsize=(10, 10))
+
+# Plot false color imagery
+landsat_geo[['swir22', 'nir08', 'red']].to_dataarray().plot.imshow(robust=True)
+
+# Add Eaton fire perimeter
+eaton.plot(ax=ax, color='none', edgecolor="red",
+                     linewidth=1.5, linestyle ='--')
+# Label Eaton perimeter on map
+ax.text(eaton.centroid.x.iloc[0]-4500, eaton.centroid.y.iloc[0]-6000, 
+        "Eaton Perimeter", color = 'white', fontweight= 'bold', fontsize=12)
+
+# Add Palisades fire Perimeter
+palisades.plot(ax=ax, color='none', edgecolor="red",
+                     linewidth=1.5, linestyle ='--')
+# Label Palisades perimeter on map
+ax.text(palisades.centroid.x.iloc[0]-12000, palisades.centroid.y.iloc[0]-7000, 
+        "Palisades Perimeter", color = 'white', fontweight= 'bold', fontsize=12)
+
+# Create patches corresponding to false color and perimeters to appear in legend
+legend_colors = [Patch(facecolor="#F26740", label='Burn Scar'), # Add burn scar color
+               Patch(facecolor='none', edgecolor= "red", 
+                    linestyle="--", label='Fire Perimeter')] # Add fire perimeter
+
+ax.set_title('Los Angeles Area False Color Imagery\nEaton and Palisades Fire Scars')
+ax.axis('off')
+ax.legend(handles = legend_colors, loc = 'lower right')
+plt.tight_layout()
+
+plt.show()
+```
+
+**Figure Description:**
+
+The above map shows the perimeters of the Eaton and Palisades fires overlaying false color imagery of the Los Angeles area. In false color imagery, shortwave infrared is mapped to the red visual spectrum, near infrared is mapped to green, and red is mapped to blue. Burn scars appear bright orange-red in false color imagery. As shown in the map, the orange-red areas that experienced the Eaton and Palisades fires contrast strongly with the surrounding green areas, making the burn scars readily apparent in false color. 
 
 
 ## Part 2: Comparing Environmental Justice Indicators In the Eaton and Palisades Perimeters
