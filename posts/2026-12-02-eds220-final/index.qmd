@@ -420,19 +420,148 @@ eji = eji.to_crs('EPSG:4269')
 print(f"The CRS of the EJI data is: {eji.crs}")
 ```
 
+The EJI data represents missing values with `-999`. Let's replace `-999` with `nan` before working with the EJI data.
+
+```{python}
+eji = eji.replace(-999, float('nan'))
+```
+
 ### Spatially Joining vs. Clipping Perimeter and Environmental Justice Indicator Data
 
-There are 9,109 rows in the EJI GeoDataFrame, one for each U.S. census tract in California. We are only interested in communities impacted by the Eaton and Palisades fires, so only census tracts that overlap with the fire boundaries will be included in this analysis. The following geospatial methods for extracting relevant census tract information will be explored and compared:
+There are 9,109 rows in the EJI GeoDataFrame, one for each U.S. Census tract in California. We are only interested in communities impacted by the Eaton and Palisades fires, so only Census tracts that overlap with the fire boundaries will be included in this analysis. The following geospatial methods for extracting relevant Census tract information will be explored and compared:
 
-- **Spatially joining:** Keep entire census tracts where any part of their associated geometry intersects the fire perimeters. The original extent of each census tract is kept intact.
+- **Spatially joining:** Keep entire Census tracts where any part of their associated geometry intersects the fire perimeters. The original extent of each Census tract is kept intact.
 
-- **Clipping:** Keep only the areas of census tracts where their associated geometry is inside the fire perimeters. Census tract geometries will be trimmed to the extent of the fire perimeters. 
+- **Clipping:** Keep only the areas of Census tracts where their associated geometry is inside the fire perimeters. Census tract geometries will be trimmed to the extent of the fire perimeters. 
 
-#### Spatially Join and Visualize EJI Census Tract Data and Fire Perimeters
+**Spatially Join and Visualize EJI Census Tract Data and Fire Perimeters**
 
-#### Clip and Visualized EJI Census Tract Data and Fire Perimeters
+Eaton Fire
+```{python}
+# Join eaton and eji data
+eaton_join = gpd.sjoin(eji, eaton, how='inner', predicate='intersects')
 
-#### Spatially Joining vs. Clipping: Which Method to Choose?**
+print(f"{len(eaton_join)} Census tracks intersect the Eaton fire area.")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Visualize Joined Eaton Data"
+
+fig, ax = plt.subplots(1, 1, figsize=(10, 10))
+
+# Add census tracts to plot
+eaton_join.plot(ax=ax, color='#d5fcc3', edgecolor='#3e8000',
+                 linewidth=0.5, alpha=0.6)
+
+# Add Eaton fire area to plot
+eaton.plot(ax=ax, color='#FF002F', alpha=0.4, edgecolor='#5a0011',
+           linewidth=1.5, linestyle ='--')
+
+# Create patches corresponding to Census tract and Eaton perimeter to assign to legend
+eaton_eji_legend = [Patch(facecolor = '#d5fcc3', edgecolor ='#3e8000', 
+                          label = 'Census tracts'),
+                    Patch(facecolor = '#FF002F', edgecolor = '#5a0011',
+                          linestyle = '--', label='Eaton fire perimeter')]
+
+ax.set_title('Census Tracts Intersecting the Eaton Fire Area')
+ax.legend(handles = eaton_eji_legend, loc = 'lower left')
+ax.axis('off')
+plt.tight_layout()
+
+plt.show()
+```
+
+
+**Figure Description:**
+
+Census tracts are designed to hold roughly similar populations to each other, so smaller Census tracts indicate higher population density. The Eaton wildfire burned through an area of Los Angeles where densely populated areas interface with the less populated foothills. The spatial join preserved the entire extent of each intersecting Census tract, visualizing an impacted area that is much larger than the true Eaton fire perimeter.
+
+Palisades Fire
+```{python}
+# Join palisades and eji data
+palisades_join = gpd.sjoin(eji, palisades, how='inner', predicate='intersects')
+
+print(f"{len(palisades_join)} Census tracks intersect the Palisades fire area.")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Visualize Joined Palisades Data"
+
+fig, ax = plt.subplots(1, 1, figsize=(10, 10))
+
+# Add census tracts to plot
+palisades_join.plot(ax=ax, color='#aaf9fa', edgecolor='#005557',
+                 linewidth=0.5, alpha=0.6)
+
+# Add Palisades fire area to plot
+palisades.plot(ax=ax, color='#ffae00', alpha=0.4, edgecolor='#9f5903',
+           linewidth=1.5, linestyle ='--')
+
+# Create patches corresponding to Census tract and Palisades perimeter to assign to legend
+palisades_eji_legend = [Patch(facecolor = '#aaf9fa', edgecolor='#005557', 
+                          label = 'Census tracts'),
+                    Patch(facecolor = '#ffae00', edgecolor = '#9f5903',
+                          linestyle = '--', label='Palisades fire perimeter')]
+
+ax.set_title('Census Tracts Intersecting the Palisades Fire Area')
+ax.legend(handles = palisades_eji_legend, loc = 'lower left')
+ax.axis('off')
+plt.tight_layout()
+
+plt.show()
+```
+
+**Figure Description:**
+
+As with the Eaton fire and EJI spatial join, the entire extent of each Census tract intersecting the Palisades fire area was preserved. While the Census tracts represent an impacted region larger than the Palisades fire area, the difference is less dramatic than for the Eaton fire area.
+
+**Clip and Visualize EJI Census Tract Data and Fire Perimeters**
+
+```{python}
+# Clip eji data to palisades and eaton fire areas
+palisades_clip = gpd.clip(eji, palisades)
+eaton_clip = gpd.clip(eji, eaton)
+
+print(f"The spatial join preserved {len(palisades_join)} Census tracts intersecting the Palisades fire area.")
+print(f"Clipping the EJI data to the Palisades fire area kept {len(palisades_clip)} Census tract sections.")
+print(f"The spatial join preserved {len(eaton_join)} Census tracts intersecting the Eaton fire area.")
+print(f"Clipping the EJI data to the Eaton fire area kept {len(eaton_clip)} Census tract sections.")
+```
+
+```{python}
+#| code-fold: true
+#| code-summary: "Visualize Clipped Data"
+
+# Create plot with two axes
+fig, axes = plt.subplots(1, 2, figsize=(10, 10))
+
+# Add Palisades clipped Census tracts to first axis
+palisades_clip.plot(ax=axes[0], color='#ffae00', edgecolor='#9f5903', alpha = 0.5, linewidth=0.5)
+# Add Palisades fire perimeter to first axis
+palisades.boundary.plot(ax=axes[0], color='#4b4b4b', linewidth=2, linestyle='--')
+axes[0].set_title('Palisades Fire Clipped Census Tracts')
+axes[0].axis('off') # Remove axis labels for first axis
+
+# Add Eaton clipped Census tracts to second axis
+eaton_clip.plot(ax=axes[1], color='#FF002F', edgecolor='#5a0011', alpha = 0.5, linewidth=0.5)
+# Add Eaton fire perimeter to second axis
+eaton.boundary.plot(ax=axes[1], color='#4b4b4b', linewidth=2, linestyle='--')
+axes[1].set_title('Eaton Fire Clipped Census Tracts')
+axes[1].axis('off') # Remove axis labels for second axis
+
+plt.suptitle('Census Tracts Clipped to Eaton and Palisades Fire Perimeters')
+plt.tight_layout()
+
+plt.show()
+```
+
+**Figure Description:**
+
+Clipping the EJI Census 
+
+**Spatially Joining vs. Clipping: Which Method to Choose?**
 
 ### Fire Perimeters Visualized Over a Basemap of Los Angeles
 
