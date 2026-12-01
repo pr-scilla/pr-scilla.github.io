@@ -26,7 +26,7 @@ This section uses fire perimeter data [@fire-perimeter] and Landsat 8 satellite 
 
 **Part 2: Comparing Percentage of Residents Experiencing Poverty In the Eaton and Palisades Perimeters:** 
 
-This section uses fire perimeter data [@fire-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare the percentage of residents below the 200% poverty line across the fire areas.
+This section uses fire perimeter data [@fire-perimeter] and Environmental Justice Index (EJI) data [@EJI] to compare the percentile rank of the percentage of residents below the 200% poverty line across the fire areas.
 
 For additional information on this analysis, refer to the [GitHub repository](https://github.com/pr-scilla/eaton-and-palisades-fire-analysis) for this project.
 
@@ -305,7 +305,7 @@ The above map shows the perimeters of the Eaton and Palisades fires overlaying f
 
 ### About
 
-The impacts of wildfires extend far beyond burned areas themselves: social factors shape communities' access to evacuation resources, temporary housing, and recovery efforts. This section of the analysis combines the Eaton and Palisades fire perimeter data with poverty data (percentage of residents below the 200% poverty line) to examine fire impact disparities between the two areas. 
+The impacts of wildfires extend far beyond burned areas themselves: social factors shape communities' access to evacuation resources, temporary housing, and recovery efforts. This section of the analysis combines the Eaton and Palisades fire perimeter data with poverty data (percentile rank of the percentage of residents below the 200% poverty line) to examine fire impact disparities between the two areas. 
 
 ### Highlights
 
@@ -357,7 +357,7 @@ eji_dictionary.head(3)
 
 **Social Vulnerability Indicators**
 
-For the purposes of this analysis, we are interested in how social factors may shape the impact of wildfire on communities. Let's filter the data dictionary to show variables in the social vulnerability module:
+For the purposes of this analysis, we are interested in how social factors may shape the impact of wildfire on communities. Let's filter the data dictionary to show variables in the social vulnerability module.
 
 ```{python}
 # Clean 2024 Variable Names 
