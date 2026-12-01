@@ -370,7 +370,7 @@ pd.set_option('display.max_colwidth', 120)
 eji_dictionary.loc[eji_dictionary['MODULE'] == 'SVM', ['2024 VARIABLE NAME', '2024 VARIABLE DESCRIPTION', 'DOMAIN']]
 ``` 
 
-Several social vulnerability indicators have the potential to impact a community's access to wildfire relief resources. For this analysis, we will examine the `EPL_POV200` indicator.
+Several social vulnerability indicators have the potential to impact a community's access to wildfire relief resources. We will focus on the `EPL_POV200` indicator.
 
 |Indicator| Description | Potential Impacts |
 |------|------|------|
@@ -413,6 +413,8 @@ for data, name in zip(df, names):
 The EJI data uses an Albers Equal Area projection, while the Eaton and Palisades fire perimeter data use the EPSG:4269 geographic CRS. To join and clip spatial data, all GeoDataFrames will need to share the same CRS. The EJI data will be reprojected to the EPSG:4269 CRS.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Update EJI CRS"
 # Reproject EJI to EPSG:4269 CRS
 eji = eji.to_crs('EPSG:4269')
 
