@@ -86,6 +86,8 @@ First, let's import the Eaton and Palisades fire perimeter data and perform prel
 
 Before working with geospatial data, it is important to understand which coordinate reference system (CRS) is used, and whether that CRS is geographic (uses angular units, such as degrees) or projected (uses linear units, such as meters).
 ```{python}
+#| code-fold: true
+#| code-summary: "Load and Explore Fire Perimeter Data"
 # Load Eaton and Palisades perimeters
 eaton = gpd.read_file('data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp')
 
@@ -116,6 +118,8 @@ for data, name in zip(df, fire):
 
 Let's explore the column names and data types in the Eaton and Palisades fire perimeter GeoDataFrames.
 ```{python}
+#| code-fold: true
+#| code-summary: "Fire Perimeter Data Information"
 # Examine column names and information in perimeter dataframes
 print(f"Eaton perimeter dataframe\n{eaton.info()}")
 print(f"Palisades perimeter dataframe\n{palisades.info()}")
@@ -163,11 +167,13 @@ plt.show()
 
 #### Landsat Surface Reflectance Data Exploration
 
-Next, let's import the Landsat surface reflectance data for the Los Angeles area and perform preliminary exploration.
+Next, let's load the Landsat surface reflectance data for the Los Angeles area and perform preliminary exploration.
 
 Opening the dataset allows us to explore its features.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Load and Open Landsat Data"
 # Open landsat dataset
 landsat = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')
 
@@ -185,6 +191,8 @@ landsat
 #### Restore Landsat Data Geospatial Information
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Check for Landsat Data CRS"
 # Print CRS of landsat data
 print("The CRS of the landsat data is: ", landsat.rio.crs)
 ```
@@ -192,6 +200,8 @@ print("The CRS of the landsat data is: ", landsat.rio.crs)
 The Landsat data does not have recognizable associated geospatial information when imported with `xarray`. The CRS can be recovered by assigning the CRS from the landsat variable `spatial_ref` back to the landsat xarray.DataArray using `rio.write_crs` from the `rioxarray` library.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Recover Landsat Data CRS"
 # Recover geospatial information by assigning CRS from spatial_ref variable to xarray
 landsat_geo = landsat.rio.write_crs(landsat['spatial_ref'].crs_wkt)
 
@@ -205,6 +215,8 @@ The CRS of the landsat data is different from the CRS of the fire perimeter data
 First, let's visualize the Landsat surface reflectance data for the Los Angeles area using true color imagery.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Plot in True Color: Attempt 1"
 #| warning: false
 # Create DataArray of red, green, and blue Landsat bands and plot
 landsat_geo[['red', 'green', 'blue']].to_dataarray().plot.imshow()
@@ -219,6 +231,8 @@ The first attempt produced a blank figure. To create a true color image, a coupl
 - Adjust the scale used for plotting the bands. This can be resolved by adjusting the `robust` parameter in `.plot.imshow()` to `True`.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Identify NaN Values"
 # Identify nan values
 for band in ['red', 'blue', 'green']:
     print(f"NaN values in {band} band? {landsat_geo[band].isnull().any().item()}")
@@ -227,6 +241,8 @@ for band in ['red', 'blue', 'green']:
 The blue and green bands were our culprits. The code will be updated to replace `nan` values with 0 and the scale used for plotting the bands will be adjusted.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Plot in True Color: Attempt 2"
 # Replace nan values with zero, adjust scale, and plot
 landsat_geo[['red', 'green', 'blue']].to_dataarray().fillna(0).plot.imshow(robust=True)
 ```
@@ -244,6 +260,8 @@ This true color image is limited in its utility. The Eaton and Palisades fire sc
 To highlight the Eaton and Palisades fire scars using false color imagery, short-wave infrared radiation will be assigned to red, near infrared to green, and red to blue.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Plot False Color Imagery"
 # Create DataArray of infrared, near infrared, and red Landsat bands and plot
 landsat_geo[['swir22', 'nir08', 'red']].to_dataarray().plot.imshow(robust=True)
 ```
@@ -259,7 +277,7 @@ for fire in [eaton, palisades]:
 ```
 ```{python}
 #| code-fold: true
-#| code-summary: "Map Perimeters Over False Color Imagery"
+#| code-summary: "Map Fire Perimeters Over False Color Imagery"
 # Visualize the Eaton and Palisades fire burn scars
 
 fig, ax = plt.subplots(1, 1, figsize=(10, 10))
