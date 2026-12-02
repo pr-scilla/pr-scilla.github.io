@@ -449,7 +449,7 @@ The EJI data represents missing values with `-999`. Let's check for `-999` value
 #| code-fold: true
 #| code-summary: "Check for -999 in EJI Data"
 # Check for missing values
-print(f"Missing values in EJI data? {eji.isin([-999]).any().any()}")
+print(f"-999 values in EJI data? {eji.isin([-999]).any().any()}")
 ```
 
 ```{python}
