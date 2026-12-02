@@ -1,5 +1,6 @@
-# Add data to gitignore
+# Add blog post data to gitignore
 posts/2026-12-02-eds220-final/data/
+posts/2026-12-02-eds223-final/data/
 
 /.quarto/
 **/*.quarto_ipynb
