@@ -1,6 +1,6 @@
 ---
-title: "Farming the Pacific"
-description: "Analysing the suitability of United States west coast Exclusive Economic Zones for shellfish aquaculture"
+title: "Farming the Pacific: Shellfish Aquaculture Potential Along the U.S. West Coast"
+description: "Analysing the suitability of United States west coast Exclusive Economic Zones for bivalve shellfish aquaculture"
 date: 12-2-2026
 categories: [Aquaculture, R, MEDS]
 citation:
@@ -11,6 +11,7 @@ code-fold: true
 #draft: true
 ---
 ![Sorted oysters in crates](oyster_aquaculture.jpg)
+
 Image credit: [NOAA Fisheries](https://www.fisheries.noaa.gov/feature-story/look-oyster-aquaculture)
 
 ## Introduction
@@ -179,7 +180,7 @@ map_suitable_areas <- function(temp_min, temp_max, depth_min, depth_max, species
 ```
 
 
-The `map_suitable_areas()` function uses the prepared sea surface temperature raster, ocean depth raster, and EEZ vector data from earlier in this analysis to generate maps displaying the amount of west coast EEZ area suitable for aquaculture. Visualizations for *any* aquaculture species of interest can be generated using the following arguments as inputs:
+The `map_suitable_areas()` function uses the processed sea surface temperature raster, ocean depth raster, and EEZ vector data to generate maps displaying the amount of west coast EEZ area suitable for aquaculture. Visualizations for *any* aquaculture species of interest can be generated using the following arguments as inputs:
 
 | Argument | Description | Units |
 |-------|-------|-------|
