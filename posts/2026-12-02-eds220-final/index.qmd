@@ -121,8 +121,11 @@ Let's explore the column names and data types in the Eaton and Palisades fire pe
 #| code-fold: true
 #| code-summary: "Fire Perimeter Data Information"
 # Examine column names and information in perimeter dataframes
-print(f"Eaton perimeter dataframe\n{eaton.info()}")
-print(f"Palisades perimeter dataframe\n{palisades.info()}")
+print("Eaton perimeter information:")
+print(eaton.info())
+print("\n")
+print("Palisades perimeter information:")
+print(palisades.info())
 ```
 
 Finally, visualizing the data provides insight on the expected shapes of the perimeters for when they are used later in this analysis.
@@ -163,7 +166,7 @@ plt.show()
 
 - The Eaton and Palisades fire perimeter data use the EPSG:4269 coordinate reference system, which is geographic (uses latitude and longitude coordinates in degrees). The fire perimeter geometries are multipolygons.
 
-- The fire perimeter GeoDataFrames contain columns describing several attributes of each perimeter, including the year, state, agency, fire name, and details on fire sizes. Four of the columns contain missing values, however they do not contain information relevant to the analysis.
+- The fire perimeter GeoDataFrames contain columns describing several attributes of each perimeter, including the year, state, agency, fire name, and details on fire sizes. Four of the columns contain missing values, however information from these columns is not needed for the scope of this analysis.
 
 #### Landsat Surface Reflectance Data Exploration
 
@@ -197,7 +200,7 @@ landsat
 print("The CRS of the landsat data is: ", landsat.rio.crs)
 ```
 
-The Landsat data does not have recognizable associated geospatial information when imported with `xarray`. The CRS can be recovered by assigning the CRS from the landsat variable `spatial_ref` back to the landsat xarray.DataArray using `rio.write_crs` from the `rioxarray` library.
+The Landsat data does not have recognizable associated geospatial information when imported with `xarray`. The CRS can be recovered by assigning the CRS from the `spatial_ref` landsat variable back to the landsat xarray.DataArray using `rio.write_crs` from the `rioxarray` library.
 
 ```{python}
 #| code-fold: true
@@ -222,7 +225,7 @@ First, let's visualize the Landsat surface reflectance data for the Los Angeles 
 landsat_geo[['red', 'green', 'blue']].to_dataarray().plot.imshow()
 ```
 
-The first attempt produced a blank figure. To create a true color image, a couple of warnings need to be resolved by working through the following:
+The first attempt produced a blank figure. To create a true color image, a couple of issues need to be resolved by working through the following:
 
 - Identify which bands have `nan` values
 
@@ -314,7 +317,7 @@ plt.show()
 
 **Figure Description:**
 
-The above map shows the perimeters of the Eaton and Palisades fires overlaying false color imagery of the Los Angeles area. In false color imagery, shortwave infrared is mapped to the red visual spectrum, near infrared is mapped to green, and red is mapped to blue. Burn scars appear bright orange-red in false color imagery. As shown in the map, the orange-red areas that experienced the Eaton and Palisades fires contrast strongly with the surrounding green areas, making the burn scars readily apparent in false color. 
+The above map shows the perimeters of the Eaton and Palisades fires overlaying false color imagery of the Los Angeles area. In false color imagery, shortwave infrared is mapped to the red visual spectrum, near infrared is mapped to green, and red is mapped to blue. Burn scars appear bright orange-red in false color imagery. As shown in the map, the orange-red Eaton and Palisades fire areas contrast strongly with the surrounding green areas, making the burn scars readily apparent in false color. 
 
 
 ## Part 2: Comparing Percentage of Residents Experiencing Poverty In the Eaton and Palisades Fire Areas
@@ -335,7 +338,7 @@ The impacts of wildfires extend far beyond burned areas themselves: social facto
 
 **Environmental Justice Index Data**
 
-The Environmental Justics Index (EJI) is a place-based tool designed to measure the cumulative impacts of environmental burden through the lens of human health and health equity in the United States [@EJI]. The EJI ranks U.S. census tracts across 36 factors spanning three modules: social vulnerability (demographics, socioeconomic status, and housing), environmental burden (pollution, hazardous sites, and infrastructure), and health vulnerability (pre-existing chronic disease). This analysis utilizes 2024 EJI data for California in the geodatabase format and the data dictionary describing each variable. Values of -999 in the EJI data indicate that no data is available. These will be addressed in the analysis.
+The Environmental Justics Index (EJI) is a place-based tool designed to measure the cumulative impacts of environmental burden through the lens of human health and health equity in the United States [@EJI]. The EJI ranks U.S. census tracts across 36 factors spanning three modules: social vulnerability (demographics, socioeconomic status, and housing), environmental burden (pollution, hazardous sites, and infrastructure), and health vulnerability (pre-existing chronic disease). This analysis utilizes 2024 EJI data for California in the geodatabase format and the data dictionary describing each variable. Values of -999 in the EJI data indicate that no data is available. 
 
 
 **Eaton and Palisades Fire Perimeter Data**
@@ -351,7 +354,8 @@ import contextily as ctx
 
 ### Environmental Justice Indicator Metadata Exploration
 
-To access information on the variables in the Environmental Justice Indicator data, let's open the metadata data dictionary.
+Opening the Environmental Justice Indicator metadata data dictionary provides information on the EJI variables.
+
 ```{python}
 #| code-fold: true
 #| code-summary: "Open EJI Data Dictionary"
@@ -448,7 +452,7 @@ The EJI data represents missing values with `-999`. Let's check for `-999` value
 ```{python}
 #| code-fold: true
 #| code-summary: "Check for -999 in EJI Data"
-# Check for missing values
+# Check for -999 values
 print(f"-999 values in EJI data? {eji.isin([-999]).any().any()}")
 ```
 
@@ -519,7 +523,7 @@ plt.show()
 
 **Figure Description:**
 
-Census tracts are designed to hold roughly similar populations to each other, so smaller Census tracts indicate higher population density. The Eaton wildfire burned through an area of Los Angeles where densely populated areas interface with the less populated foothills. The spatial join preserved the entire extent of each intersecting Census tract, visualizing an impacted area that is much larger than the true Eaton fire perimeter.
+Census tracts hold roughly similar populations to each other, so smaller Census tracts indicate higher population density. The Eaton wildfire burned through an area of Los Angeles where densely populated areas interface with the less populated foothills. The spatial join preserved the entire extent of each intersecting Census tract, visualizing an impacted area that is much larger than the true Eaton fire perimeter.
 
 **Palisades Fire**
 ```{python}
@@ -621,7 +625,7 @@ Clipping the EJI Census data to the Eaton and Palisades fire areas trimmed the C
 | Spatial Join | Keeps entire extent of Census tracts where any portion of their associated geometry intersects fire perimeters. All EJI data associated with each tract is preserved. | Accurately depicts what the EJI data represents (entire Census tracts). | Overestimates areas directly impacted by the wildfires.  |
 | Clipping  | Only keeps portion of Census tracts where their associated geometry is inside the fire perimeters. All EJI data associated with each tract is preserved. | Precisely shows what areas were directly impacted by the wildfires. | Does not accurately depict what the EJI data represents (entire Census tracts). |
 
-For the purposes of this analysis, spatially joined data will be used. Since the EJI data for whole Census tracts is preserved in both spatially joined and clipped data, using spatially joined data will give a more accurate depiction of what the data represents when visualizing the residents experiencing poverty in the Eaton and Palisades fire areas. 
+For the purposes of this analysis, spatially joined data will be used. Since the EJI data for whole Census tracts is preserved in both spatially joined and clipped data, using spatially joined data will give a more accurate depiction of what the data represents when visualizing the percentage of residents experiencing poverty in the Eaton and Palisades fire areas. 
 
 ```{python}
 #| code-fold: true
@@ -633,7 +637,7 @@ eaton_eji_tracts = eaton_join.copy()
 
 ### Fire Perimeters Visualized Over a Basemap of Los Angeles
 
-Before visualizing the residents experiencing poverty in the Eaton and Palisades fire areas, let's map the fire perimeters over a basemap of Los Angeles to understand their geographic positions relative to each other.
+Before visualizing the percentage of residents experiencing poverty in the Eaton and Palisades fire areas, let's map the fire perimeters over a basemap of Los Angeles to understand their geographic positions relative to each other.
 
 ```{python}
 #| code-fold: true
