@@ -419,10 +419,20 @@ eji = eji.to_crs('EPSG:4269')
 print(f"The CRS of the EJI data is: {eji.crs}")
 ```
 
-The EJI data represents missing values with `-999`. Let's replace `-999` with `nan` before working with the EJI data.
+The EJI data represents missing values with `-999`. Let's check for `-999` values and replace them with `nan` before working with the EJI data.
 
 ```{python}
+# Check for missing values
+print(f"Missing values in EJI data? {eji.isin([-999]).any().any()}")
+```
+
+```{python}
+# Replace -999 with nan
 eji = eji.replace(-999, float('nan'))
+
+# Verify -999 have been replaced with nan
+assert not eji.isin([-999]).any().any(), "EJI data contains -999"
+assert eji.isna().any().any()
 ```
 
 ### Spatially Joining vs. Clipping Perimeter and Environmental Justice Indicator Data
