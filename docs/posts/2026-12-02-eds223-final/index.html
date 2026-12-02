@@ -235,7 +235,7 @@ div.csl-indent {
   <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question</a></li>
   </ul></li>
   <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
-  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
+  <li><a href="#data-processing-and-analysis" id="toc-data-processing-and-analysis" class="nav-link" data-scroll-target="#data-processing-and-analysis">Data Processing and Analysis</a>
   <ul class="collapse">
   <li><a href="#load-r-packages" id="toc-load-r-packages" class="nav-link" data-scroll-target="#load-r-packages">Load R Packages</a></li>
   <li><a href="#load-and-prepare-data" id="toc-load-and-prepare-data" class="nav-link" data-scroll-target="#load-and-prepare-data">Load and Prepare Data</a></li>
@@ -270,14 +270,14 @@ div.csl-indent {
 <p><strong>United States West Coast Exclusive Economic Zones:</strong> The U.S. west coast Exclusive Economic Zones (EEZ) are federal marine areas that extend approximately 200 nautical miles from the territorial sea baseline, where the U.S. holds sovereign rights to use and manage oceanic natural resources <span class="citation" data-cites="EEZ-info">(<a href="#ref-EEZ-info" role="doc-biblioref">National Oceanic and Atmospheric Administration 2026</a>)</span>. This analysis uses EEZ shapefiles sourced from <a href="https://www.marineregions.org/eez.php">Marineregions.org</a> to visualize U.S. west coast EEZ boundaries <span class="citation" data-cites="EEZ-boundaries">(<a href="#ref-EEZ-boundaries" role="doc-biblioref">Marineregions.org, n.d.</a>)</span>.</p>
 <p><strong>Sea Surface Temperature:</strong> Averaged annual sea surface temperature raster data from 2008 to 2012 for the U.S. west coast region will be used to characterize sea surface temperature within EEZ areas. The data was sourced from NOAA’s Daily Global 5km Satellite Sea Surface Temperature Anomaly Version 3.1 <span class="citation" data-cites="SST">(<a href="#ref-SST" role="doc-biblioref">NOAA Coral Reef Watch 2018</a>)</span>.</p>
 <p><strong>Ocean Depth (Bathymetry):</strong> This analysis uses ocean depth data from the General Bathymetric Chart of the Oceans to characterize the depth of the ocean within EEZ areas <span class="citation" data-cites="depth">(<a href="#ref-depth" role="doc-biblioref">GEBCO Bathymetric Compilation Group 2022 2022</a>)</span>.</p>
-<p><strong>Suitable Growing Conditions:</strong> Sea surface temperature and depth ranges suitable for optimal growth for two species of bivalves were used in this analyis.</p>
+<p><strong>Suitable Growing Conditions:</strong> Sea surface temperature and depth ranges suitable for optimal growth for two types of bivalves were used in this analyis.</p>
 <ul>
-<li><p><strong>Oysters:</strong> Oysters require sea surface temperatures between 11 and 30 degrees Celsius and depths between 0 to 70 meters below sea level. Suitable growing condition values for oysters were obtained through the EDS 223 course website <span class="citation" data-cites="EDS223-hw3">(<a href="#ref-EDS223-hw3" role="doc-biblioref">Oliver 2026</a>)</span>.</p></li>
-<li><p><strong>Yesso scallop (<em>Mizuhopecten yessoensis</em>):</strong> Yesso scallops require sea surface temperatures between 7 and 17 degrees Celsius and depths between 0 to 100 meters below sea level. Temperature values were sourced from the Food and Agriculture Organization of the United Nations FishInfo portal <span class="citation" data-cites="yesso-temp">(<a href="#ref-yesso-temp" role="doc-biblioref">Food and Agriculture Organization of the United Nations 2026</a>)</span> and depth values were sourced from the SeaLifeBase online database <span class="citation" data-cites="yesso-depth">(<a href="#ref-yesso-depth" role="doc-biblioref">SeaLifeBase 2026</a>)</span>.</p></li>
+<li><p><strong>Oyster:</strong> Oysters require sea surface temperatures between 11 and 30 degrees Celsius and depths from 0 to 70 meters below sea level. Suitable growing condition values for oysters were obtained through the EDS 223 course website <span class="citation" data-cites="EDS223-hw3">(<a href="#ref-EDS223-hw3" role="doc-biblioref">Oliver 2026</a>)</span>.</p></li>
+<li><p><strong>Yesso scallop (<em>Mizuhopecten yessoensis</em>):</strong> Yesso scallops require sea surface temperatures between 7 and 17 degrees Celsius and depths from 0 to 100 meters below sea level. Temperature values were sourced from the Food and Agriculture Organization of the United Nations FishInfo portal <span class="citation" data-cites="yesso-temp">(<a href="#ref-yesso-temp" role="doc-biblioref">Food and Agriculture Organization of the United Nations 2026</a>)</span> and depth values were sourced from the SeaLifeBase online database <span class="citation" data-cites="yesso-depth">(<a href="#ref-yesso-depth" role="doc-biblioref">SeaLifeBase 2026</a>)</span>.</p></li>
 </ul>
 </section>
-<section id="analysis" class="level2">
-<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<section id="data-processing-and-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="data-processing-and-analysis">Data Processing and Analysis</h2>
 <section id="load-r-packages" class="level3">
 <h3 class="anchored" data-anchor-id="load-r-packages">Load R Packages</h3>
 <p>To read the data and perform the analysis, the following R packages are used:</p>
@@ -300,81 +300,124 @@ div.csl-indent {
 </section>
 <section id="load-and-prepare-data" class="level3">
 <h3 class="anchored" data-anchor-id="load-and-prepare-data">Load and Prepare Data</h3>
+<p>First, all geospatial data is loaded.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Load Data</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load sea surface temperature data for 2008 to 2012</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sst_2008 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">'data/average_annual_sst_2008.tif'</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>sst_2009 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">'data/average_annual_sst_2009.tif'</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>sst_2010 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">'data/average_annual_sst_2010.tif'</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>sst_2011 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">'data/average_annual_sst_2011.tif'</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>sst_2012 <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">'data/average_annual_sst_2012.tif'</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Stack sea surface temperature rasters</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>sst_2008_to_2012 <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_2008, sst_2009, sst_2010, sst_2011, sst_2012)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Load ocean depth data</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>ocean_depth <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="st">'data/depth.tif'</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Load Exclusive Economic Zones data</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>eez <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">'data/wc_regions_clean.shp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Sea surface temperature data for each year from 2008 to 2012 is combined, averaged, and converted to degrees Celsius.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Process Sea Surface Temperature Data</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create single raster of average sea surface temperature</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sst_mean <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">app</span>(sst_2008_to_2012, <span class="at">fun =</span> mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert mean sea surface temperature to degrees C</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>sst_mean_celcius <span class="ot">&lt;-</span> sst_mean <span class="sc">-</span> <span class="fl">273.15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Ocean depth data is cropped to match the extent of the sea surface temperature data and the raster resolution is adjusted to match the sea surface temperature resolution.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Process Ocean Depth Data</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop ocean depth raster</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ocean_depth <span class="ot">&lt;-</span> <span class="fu">crop</span>(ocean_depth, sst_mean_celcius)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Use bilinear method to resample ocean_depth and match sst_mean_celcius resolution</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ocean_depth_resampled <span class="ot">&lt;-</span> <span class="fu">resample</span>(ocean_depth, sst_mean_celcius, <span class="at">method =</span> <span class="st">'bilinear'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 </section>
 <section id="the-map_suitable_areas-function" class="level3">
 <h3 class="anchored" data-anchor-id="the-map_suitable_areas-function">The <code>map_suitable_areas()</code> Function</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Create map_suitable_areas() Function</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>map_suitable_areas <span class="ot">&lt;-</span> <span class="cf">function</span>(temp_min, temp_max, depth_min, depth_max, species){</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for sea surface temperature</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  sst_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, temp_min, <span class="dv">0</span>,</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                temp_min, temp_max, <span class="dv">1</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                temp_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for ocean depth</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  depth_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, depth_min, <span class="dv">0</span>,</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                depth_min, depth_max, <span class="dv">1</span>,</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                depth_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where sea surface temperature is suitable for species</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  sst_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(sst_mean_celcius, <span class="at">rcl =</span> sst_rcl)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where depth is suitable for species</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  depth_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_depth_resampled, <span class="at">rcl =</span> depth_rcl)</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Stack rasters</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_suitable, depth_suitable) </span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Create new raster where sea surface temperature and depth are suitable for species</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">lapp</span>(suitable_sites, <span class="at">fun =</span> <span class="cf">function</span>(s, d) (s<span class="sc">*</span>d))</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Rasterize Exclusive Economic Zone data and set region ID as cell values</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, suitable_sites, <span class="at">field =</span> <span class="st">"rgn_id"</span>)</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Calculate area of suitable sites for aquaculture in square kilometers</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_sites, <span class="at">unit =</span> <span class="st">'km'</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Mask cells in suitable_sites_area based on suitable_sites, change value of masked cells to 0</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">mask</span>(suitable_sites_area, suitable_sites, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Sum area of suitable sites by eez region </span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_sites_area, eez_raster, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Join suitable_area_by_ez with original eez data</span></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">tibble</span>(suitable_area_by_eez)</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(suitable_area_by_eez, eez, <span class="at">by =</span> <span class="st">'rgn_id'</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">suitable_area_km =</span> area) <span class="sc">|&gt;</span> <span class="co"># Assign area column values to suitable_area_km</span></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(area, rgn_key, area_m2, area_km2)) <span class="sc">|&gt;</span> <span class="co"># Remove unwanted columns</span></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>() <span class="co"># Convert to simple feature to recognize geometries</span></span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  suitable_area_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="st">"OpenTopoMap"</span>) <span class="sc">+</span></span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(suitable_area_by_eez) <span class="sc">+</span></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Map exclusive economic zones by suitable area                     </span></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'suitable_area_km'</span>, <span class="at">lwd =</span> <span class="fl">0.5</span>, <span class="at">fill_alpha =</span> <span class="fl">0.8</span>,</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(</span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>                  <span class="at">values =</span> <span class="fu">c</span>(<span class="st">'#edf8fb'</span>, <span class="st">'#b2e2e2'</span>, <span class="st">'#66c2a4'</span>, <span class="st">'#2ca25f'</span>, <span class="st">'#006d2c'</span>)),</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Suitable Area,</span><span class="sc">\n</span><span class="st">Square km"</span>,</span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">title.size =</span> <span class="fl">0.7</span>,</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'right'</span>))) <span class="sc">+</span></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>), <span class="co"># Add compass</span></span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>                <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>)) <span class="sc">+</span> <span class="co"># Add scalebar</span></span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="at">text =</span> <span class="fu">paste</span>(<span class="st">'Area of West Coast Exclusive Economic Zones</span><span class="sc">\n</span><span class="st">Suitable for'</span>, species, <span class="st">'Aquaculture'</span>),</span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>              <span class="at">size =</span> <span class="dv">1</span>,</span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>              <span class="at">fontface =</span> <span class="st">'bold'</span>,</span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>              <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'center'</span>, <span class="st">'top'</span>))</span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>  suitable_area_map</span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>map_suitable_areas <span class="ot">&lt;-</span> <span class="cf">function</span>(temp_min, temp_max, depth_min, depth_max, species){</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for sea surface temperature</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  sst_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, temp_min, <span class="dv">0</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                temp_min, temp_max, <span class="dv">1</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                temp_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for ocean depth</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  depth_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, depth_min, <span class="dv">0</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>                depth_min, depth_max, <span class="dv">1</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                depth_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where sea surface temperature is suitable for species</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  sst_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(sst_mean_celcius, <span class="at">rcl =</span> sst_rcl)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where depth is suitable for species</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  depth_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_depth_resampled, <span class="at">rcl =</span> depth_rcl)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Stack rasters</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_suitable, depth_suitable) </span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Create new raster where sea surface temperature and depth are suitable for species</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">lapp</span>(suitable_sites, <span class="at">fun =</span> <span class="cf">function</span>(s, d) (s<span class="sc">*</span>d))</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Rasterize Exclusive Economic Zone data and set region ID as cell values</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, suitable_sites, <span class="at">field =</span> <span class="st">"rgn_id"</span>)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Calculate area of suitable sites for aquaculture in square kilometers</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_sites, <span class="at">unit =</span> <span class="st">'km'</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Mask cells in suitable_sites_area based on suitable_sites, change value of masked cells to 0</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">mask</span>(suitable_sites_area, suitable_sites, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Sum area of suitable sites by eez region </span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_sites_area, eez_raster, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Join suitable_area_by_ez with original eez data</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">tibble</span>(suitable_area_by_eez)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(suitable_area_by_eez, eez, <span class="at">by =</span> <span class="st">'rgn_id'</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">suitable_area_km =</span> area) <span class="sc">|&gt;</span> <span class="co"># Assign area column values to suitable_area_km</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(area, rgn_key, area_m2, area_km2)) <span class="sc">|&gt;</span> <span class="co"># Remove unwanted columns</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>() <span class="co"># Convert to simple feature to recognize geometries</span></span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>  suitable_area_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="st">"OpenTopoMap"</span>) <span class="sc">+</span></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(suitable_area_by_eez) <span class="sc">+</span></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Map exclusive economic zones by suitable area                     </span></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'suitable_area_km'</span>, <span class="at">lwd =</span> <span class="fl">0.5</span>, <span class="at">fill_alpha =</span> <span class="fl">0.8</span>,</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>                  <span class="at">values =</span> <span class="fu">c</span>(<span class="st">'#edf8fb'</span>, <span class="st">'#b2e2e2'</span>, <span class="st">'#66c2a4'</span>, <span class="st">'#2ca25f'</span>, <span class="st">'#006d2c'</span>)),</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Suitable Area,</span><span class="sc">\n</span><span class="st">Square km"</span>,</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">title.size =</span> <span class="fl">0.7</span>,</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'right'</span>))) <span class="sc">+</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>), <span class="co"># Add compass</span></span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>                <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>)) <span class="sc">+</span> <span class="co"># Add scalebar</span></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="at">text =</span> <span class="fu">paste</span>(<span class="st">'Area of West Coast Exclusive Economic Zones</span><span class="sc">\n</span><span class="st">Suitable for'</span>, species, <span class="st">'Aquaculture'</span>),</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>              <span class="at">size =</span> <span class="dv">1</span>,</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>              <span class="at">fontface =</span> <span class="st">'bold'</span>,</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>              <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'center'</span>, <span class="st">'top'</span>))</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>  suitable_area_map</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The <code>map_suitable_areas()</code> function can be used to generate maps displaying the amount of west coast EEZ areas suitable for aquaculture. The function uses the prepared sea surface temperature raster, ocean depth raster, and EEZ vector data from earlier in this analysis. Visualizations for <em>any</em> aquaculture species of interest can be generated using the following arguments as inputs:</p>
+<p>The <code>map_suitable_areas()</code> function uses the prepared sea surface temperature raster, ocean depth raster, and EEZ vector data from earlier in this analysis to generate maps displaying the amount of west coast EEZ area suitable for aquaculture. Visualizations for <em>any</em> aquaculture species of interest can be generated using the following arguments as inputs:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">

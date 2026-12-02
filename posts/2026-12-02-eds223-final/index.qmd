@@ -33,13 +33,13 @@ This analysis uses geospatial data to investigate which Exclusive Economic Zones
 
 **Ocean Depth (Bathymetry):** This analysis uses ocean depth data from the General Bathymetric Chart of the Oceans to characterize the depth of the ocean within EEZ areas [@depth].
 
-**Suitable Growing Conditions:** Sea surface temperature and depth ranges suitable for optimal growth for two species of bivalves were used in this analyis.
+**Suitable Growing Conditions:** Sea surface temperature and depth ranges suitable for optimal growth for two types of bivalves were used in this analyis.
 
-- **Oysters:** Oysters require sea surface temperatures between 11 and 30 degrees Celsius and depths between 0 to 70 meters below sea level. Suitable growing condition values for oysters were obtained through the EDS 223 course website [@EDS223-hw3].
+- **Oyster:** Oysters require sea surface temperatures between 11 and 30 degrees Celsius and depths from 0 to 70 meters below sea level. Suitable growing condition values for oysters were obtained through the EDS 223 course website [@EDS223-hw3].
 
-- **Yesso scallop (*Mizuhopecten yessoensis*):** Yesso scallops require sea surface temperatures between 7 and 17 degrees Celsius and depths between 0 to 100 meters below sea level. Temperature values were sourced from the Food and Agriculture Organization of the United Nations FishInfo portal [@yesso-temp] and depth values were sourced from the SeaLifeBase online database [@yesso-depth].
+- **Yesso scallop (*Mizuhopecten yessoensis*):** Yesso scallops require sea surface temperatures between 7 and 17 degrees Celsius and depths from 0 to 100 meters below sea level. Temperature values were sourced from the Food and Agriculture Organization of the United Nations FishInfo portal [@yesso-temp] and depth values were sourced from the SeaLifeBase online database [@yesso-depth].
 
-## Analysis
+## Data Processing and Analysis
 
 ### Load R Packages
 
@@ -60,6 +60,50 @@ library(tmap)
 ```
 
 ### Load and Prepare Data
+
+First, all geospatial data is loaded. 
+```{r}
+#| code-summary: "Load Data"
+#| output: False
+# Load sea surface temperature data for 2008 to 2012
+sst_2008 <- terra::rast('data/average_annual_sst_2008.tif')
+sst_2009 <- terra::rast('data/average_annual_sst_2009.tif')
+sst_2010 <- terra::rast('data/average_annual_sst_2010.tif')
+sst_2011 <- terra::rast('data/average_annual_sst_2011.tif')
+sst_2012 <- terra::rast('data/average_annual_sst_2012.tif')
+
+# Stack sea surface temperature rasters
+sst_2008_to_2012 <- c(sst_2008, sst_2009, sst_2010, sst_2011, sst_2012)
+
+# Load ocean depth data
+ocean_depth <- terra::rast('data/depth.tif')
+
+# Load Exclusive Economic Zones data
+eez <- sf::st_read('data/wc_regions_clean.shp')
+```
+
+Sea surface temperature data for each year from 2008 to 2012 is combined, averaged, and converted to degrees Celsius.
+
+```{r}
+#| code-summary: "Process Sea Surface Temperature Data"
+# Create single raster of average sea surface temperature
+sst_mean <- terra::app(sst_2008_to_2012, fun = mean, na.rm = TRUE)
+
+# Convert mean sea surface temperature to degrees C
+sst_mean_celcius <- sst_mean - 273.15
+```
+
+Ocean depth data is cropped to match the extent of the sea surface temperature data and the raster resolution is adjusted to match the sea surface temperature resolution.
+
+```{r}
+#| code-summary: "Process Ocean Depth Data"
+
+# Crop ocean depth raster
+ocean_depth <- crop(ocean_depth, sst_mean_celcius)
+
+# Use bilinear method to resample ocean_depth and match sst_mean_celcius resolution
+ocean_depth_resampled <- resample(ocean_depth, sst_mean_celcius, method = 'bilinear')
+```
 
 ### The `map_suitable_areas()` Function
 
@@ -135,7 +179,7 @@ map_suitable_areas <- function(temp_min, temp_max, depth_min, depth_max, species
 ```
 
 
-The `map_suitable_areas()` function can be used to generate maps displaying the amount of west coast EEZ areas suitable for aquaculture. The function uses the prepared sea surface temperature raster, ocean depth raster, and EEZ vector data from earlier in this analysis. Visualizations for *any* aquaculture species of interest can be generated using the following arguments as inputs:
+The `map_suitable_areas()` function uses the prepared sea surface temperature raster, ocean depth raster, and EEZ vector data from earlier in this analysis to generate maps displaying the amount of west coast EEZ area suitable for aquaculture. Visualizations for *any* aquaculture species of interest can be generated using the following arguments as inputs:
 
 | Argument | Description | Units |
 |-------|-------|-------|
