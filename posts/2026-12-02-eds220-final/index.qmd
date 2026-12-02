@@ -343,7 +343,7 @@ The Environmental Justics Index (EJI) is a place-based tool designed to measure 
 The perimeter shapefiles for the 2025 Eaton and Palisades fires are the same as those used in [Part 1](#part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery) of this analysis. The perimeter shapefiles were sourced from the [County of Los Angeles Open Data](https://data.lacounty.gov/) portal [@fire-perimeter]. 
 
 ### Import Libraries
-In addition to the libraries used in Part 1, the following library is used in this analysis:
+In addition to the libraries used in [Part 1](#part-1-visualizing-eaton-and-palisades-fire-scars-in-true-color-and-false-color-imagery), the following library is used in this analysis:
 ```{python}
 # Library used to access basemaps
 import contextily as ctx
@@ -353,6 +353,8 @@ import contextily as ctx
 
 To access information on the variables in the Environmental Justice Indicator data, let's open the metadata data dictionary.
 ```{python}
+#| code-fold: true
+#| code-summary: "Open EJI Data Dictionary"
 # Open data dictionary
 eji_dictionary = pd.read_csv('data/EJI_2024_California_GDB/EJI_2024_California/EJI_DATADICTIONARY_2024.csv',
                              skiprows=1, # Column names are in 2nd row of dataset: skip 1st row
@@ -376,6 +378,8 @@ eji_dictionary.head(3)
 For the purposes of this analysis, we are interested in how social factors may shape the impact of wildfire on communities. Let's filter the data dictionary to show variables in the social vulnerability module.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Filter EJI Data Dictionary to Social Vulnerability Module Variables"
 # Clean 2024 Variable Names 
 eji_dictionary['2024 VARIABLE NAME'] = eji_dictionary['2024 VARIABLE NAME'].str.strip() 
 
@@ -397,6 +401,8 @@ Several social vulnerability indicators have the potential to impact a community
 For this analysis, we will spatially join and clip the Environmental Justice Indicator census tract data and the Eaton and Palisades fire perimeter data. Let's load and explore the data to ensure successful spatial operations can be preformed later in the analysis.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Load and Explore Fire Perimeter and EJI Data"
 # Load Eaton and Palisades perimeters
 eaton = gpd.read_file('data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp')
 
@@ -440,11 +446,15 @@ print(f"The CRS of the EJI data is: {eji.crs}")
 The EJI data represents missing values with `-999`. Let's check for `-999` values and replace them with `nan` before working with the EJI data.
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Check for -999 in EJI Data"
 # Check for missing values
 print(f"Missing values in EJI data? {eji.isin([-999]).any().any()}")
 ```
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Replace -999 with NaN"
 # Replace -999 with nan
 eji = eji.replace(-999, float('nan'))
 
@@ -463,8 +473,10 @@ There are 9,109 rows in the EJI GeoDataFrame, one for each U.S. Census tract in 
 
 **Spatially Join and Visualize EJI Census Tract Data and Fire Perimeters**
 
-Eaton Fire
+**Eaton Fire**
 ```{python}
+#| code-fold: true
+#| code-summary: "Join Eaton and EJI Data"
 # Join eaton and eji data
 eaton_join = gpd.sjoin(eji, eaton, how='inner', predicate='intersects')
 
@@ -474,21 +486,26 @@ print(f"{len(eaton_join)} Census tracks intersect the Eaton fire area.")
 ```{python}
 #| code-fold: true
 #| code-summary: "Visualize Joined Eaton Data"
-
 fig, ax = plt.subplots(1, 1, figsize=(10, 10))
 
+# Assign colors for plotting
+eaton_area_color = '#FF002F'
+eaton_perimeter_color = '#5a0011'
+eaton_census_area = '#d5fcc3'
+eaton_census_boundary = '#3e8000'
+
 # Add census tracts to plot
-eaton_join.plot(ax=ax, color='#d5fcc3', edgecolor='#3e8000',
+eaton_join.plot(ax=ax, color= eaton_census_area, edgecolor= eaton_census_boundary,
                  linewidth=0.5, alpha=0.6)
 
 # Add Eaton fire area to plot
-eaton.plot(ax=ax, color='#FF002F', alpha=0.4, edgecolor='#5a0011',
+eaton.plot(ax=ax, color= eaton_area_color, alpha=0.4, edgecolor= eaton_perimeter_color,
            linewidth=1.5, linestyle ='--')
 
 # Create patches corresponding to Census tract and Eaton perimeter to assign to legend
-eaton_eji_legend = [Patch(facecolor = '#d5fcc3', edgecolor ='#3e8000', 
+eaton_eji_legend = [Patch(facecolor = eaton_census_area, edgecolor = eaton_census_boundary, 
                           label = 'Census tracts'),
-                    Patch(facecolor = '#FF002F', edgecolor = '#5a0011',
+                    Patch(facecolor = eaton_area_color, edgecolor = eaton_perimeter_color,
                           linestyle = '--', label='Eaton fire perimeter')]
 
 ax.set_title('Census Tracts Intersecting the Eaton Fire Area')
@@ -504,8 +521,10 @@ plt.show()
 
 Census tracts are designed to hold roughly similar populations to each other, so smaller Census tracts indicate higher population density. The Eaton wildfire burned through an area of Los Angeles where densely populated areas interface with the less populated foothills. The spatial join preserved the entire extent of each intersecting Census tract, visualizing an impacted area that is much larger than the true Eaton fire perimeter.
 
-Palisades Fire
+**Palisades Fire**
 ```{python}
+#| code-fold: true
+#| code-summary: "Join Palisades and EJI Data"
 # Join palisades and eji data
 palisades_join = gpd.sjoin(eji, palisades, how='inner', predicate='intersects')
 
@@ -515,21 +534,26 @@ print(f"{len(palisades_join)} Census tracks intersect the Palisades fire area.")
 ```{python}
 #| code-fold: true
 #| code-summary: "Visualize Joined Palisades Data"
-
 fig, ax = plt.subplots(1, 1, figsize=(10, 10))
 
-# Add census tracts to plot
-palisades_join.plot(ax=ax, color='#aaf9fa', edgecolor='#005557',
+# Assign colors for plotting
+palisades_area_color = '#ffae00'
+palisades_perimeter_color = '#9f5903'
+palisades_census_area = '#aaf9fa'
+palisades_census_boundary = '#005557'
+
+# Add Census tracts to plot
+palisades_join.plot(ax=ax, color= palisades_census_area, edgecolor= palisades_census_boundary,
                  linewidth=0.5, alpha=0.6)
 
 # Add Palisades fire area to plot
-palisades.plot(ax=ax, color='#ffae00', alpha=0.4, edgecolor='#9f5903',
+palisades.plot(ax=ax, color= palisades_area_color, alpha=0.4, edgecolor= palisades_perimeter_color,
            linewidth=1.5, linestyle ='--')
 
 # Create patches corresponding to Census tract and Palisades perimeter to assign to legend
-palisades_eji_legend = [Patch(facecolor = '#aaf9fa', edgecolor='#005557', 
+palisades_eji_legend = [Patch(facecolor = palisades_census_area, edgecolor= palisades_census_boundary, 
                           label = 'Census tracts'),
-                    Patch(facecolor = '#ffae00', edgecolor = '#9f5903',
+                    Patch(facecolor = palisades_area_color, edgecolor = palisades_perimeter_color,
                           linestyle = '--', label='Palisades fire perimeter')]
 
 ax.set_title('Census Tracts Intersecting the Palisades Fire Area')
@@ -547,6 +571,8 @@ As with the Eaton fire and EJI spatial join, the entire extent of each Census tr
 **Clip and Visualize EJI Census Tract Data and Fire Perimeters**
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Clip EJI Data to Fire Perimeters"
 # Clip eji data to palisades and eaton fire areas
 palisades_clip = gpd.clip(eji, palisades)
 eaton_clip = gpd.clip(eji, eaton)
@@ -565,14 +591,14 @@ print(f"Clipping the EJI data to the Eaton fire area kept {len(eaton_clip)} Cens
 fig, axes = plt.subplots(1, 2, figsize=(10, 5))
 
 # Add Palisades clipped Census tracts to first axis
-palisades_clip.plot(ax=axes[0], color='#ffae00', edgecolor='#9f5903', alpha = 0.5, linewidth=0.5)
+palisades_clip.plot(ax=axes[0], color=palisades_area_color, edgecolor=palisades_perimeter_color, alpha = 0.5, linewidth=0.5)
 # Add Palisades fire perimeter to first axis
 palisades.boundary.plot(ax=axes[0], color='#4b4b4b', linewidth=2, linestyle='--')
 axes[0].set_title('Palisades Fire Clipped Census Tracts')
 axes[0].axis('off') # Remove axis labels for first axis
 
 # Add Eaton clipped Census tracts to second axis
-eaton_clip.plot(ax=axes[1], color='#FF002F', edgecolor='#5a0011', alpha = 0.5, linewidth=0.5)
+eaton_clip.plot(ax=axes[1], color= eaton_area_color, edgecolor= eaton_perimeter_color, alpha = 0.5, linewidth=0.5)
 # Add Eaton fire perimeter to second axis
 eaton.boundary.plot(ax=axes[1], color='#4b4b4b', linewidth=2, linestyle='--')
 axes[1].set_title('Eaton Fire Clipped Census Tracts')
@@ -598,6 +624,8 @@ Clipping the EJI Census data to the Eaton and Palisades fire areas trimmed the C
 For the purposes of this analysis, spatially joined data will be used. Since the EJI data for whole Census tracts is preserved in both spatially joined and clipped data, using spatially joined data will give a more accurate depiction of what the data represents when visualizing the residents experiencing poverty in the Eaton and Palisades fire areas. 
 
 ```{python}
+#| code-fold: true
+#| code-summary: "Save Spatially Joined Data"
 # Save copies of spatially joined data
 palisades_eji_tracts = palisades_join.copy()
 eaton_eji_tracts = eaton_join.copy()
@@ -613,18 +641,18 @@ Before visualizing the residents experiencing poverty in the Eaton and Palisades
 fig, ax = plt.subplots(1, 1, figsize=(10, 5))
 
 # Add Palsiades perimeter
-palisades.plot(ax=ax, color='#ffae00', alpha=0.4, edgecolor='#9f5903',
+palisades.plot(ax=ax, color= palisades_area_color, alpha=0.4, edgecolor= palisades_perimeter_color,
            linewidth=1.5, linestyle ='--')
 
 # Add Eaton perimeter
-eaton.plot(ax=ax, color='#FF002F', alpha=0.4, edgecolor='#5a0011',
+eaton.plot(ax=ax, color= eaton_area_color, alpha=0.4, edgecolor= eaton_perimeter_color,
            linewidth=1.5, linestyle ='--')
 
 # Create patches corresponding to perimeters to assign to legend
 
-perimeter_legend = [Patch(facecolor = '#ffae00', edgecolor = '#9f5903',
+perimeter_legend = [Patch(facecolor = palisades_area_color, edgecolor = palisades_perimeter_color,
                           linestyle = '--', label='Palisades fire perimeter'),
-                    Patch(facecolor = '#FF002F', edgecolor = '#5a0011',
+                    Patch(facecolor = eaton_area_color, edgecolor = eaton_perimeter_color,
                           linestyle = '--', label='Eaton fire perimeter')]
 
 # Add legend
