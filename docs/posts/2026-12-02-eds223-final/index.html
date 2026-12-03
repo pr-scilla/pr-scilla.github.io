@@ -248,7 +248,10 @@ div.csl-indent {
   <li><a href="#oysters" id="toc-oysters" class="nav-link" data-scroll-target="#oysters">Oysters</a></li>
   <li><a href="#yesso-scallop" id="toc-yesso-scallop" class="nav-link" data-scroll-target="#yesso-scallop">Yesso scallop</a></li>
   </ul></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
+  <ul class="collapse">
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul></li>
   <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
   </ul>
 </nav>
@@ -297,7 +300,8 @@ div.csl-indent {
 <li><code>sf</code>: for handling vector data</li>
 <li><code>terra</code>: for handling raster data</li>
 <li><code>tidyverse</code>: for data manipulation</li>
-<li><code>tmap</code>: for creating map visualizations -<code>gt</code>: for table formatting</li>
+<li><code>tmap</code>: for creating map visualizations</li>
+<li><code>gt</code>: for table formatting</li>
 </ul>
 <div class="cell">
 <details class="code-fold">
@@ -404,7 +408,7 @@ div.csl-indent {
 <li><p>Classify areas where sea surface temperature and ocean depth are suitable for the species of interest using reclassification matrices</p></li>
 <li><p>Use map algebra to create a new raster where cells identify suitable areas for the species of interest based on surface temperature and depth values</p></li>
 <li><p>Rasterize Exclusive Economic Zone data and assign cell values to represent the region ID for each U.S. west coast zone</p></li>
-<li><p>Calculate square kilometers of raster cells identifying suitable areas, mask raster cells based on suitability for the species of interest, then sum the suitable area by EEZ region</p></li>
+<li><p>Calculate area (in square kilometers) of cells identifying suitable surface temperature <em>and</em> depth values, mask raster cells based on suitability for the species of interest, then sum the suitable area by EEZ region</p></li>
 <li><p>Join raster of summed suitable area by Exclusive Economic Zone region to EEZ vector data</p></li>
 <li><p>Map Exclusive Economic Zone aquaculture suitability for the species of interest</p></li>
 </ol>
@@ -507,12 +511,12 @@ div.csl-indent {
 </tr>
 <tr class="odd">
 <td><code>depth_min</code></td>
-<td>Lowest value of suitable ocean depth range</td>
+<td>Lowest suitable depth value</td>
 <td>Meters (negative when below sea level)</td>
 </tr>
 <tr class="even">
 <td><code>depth_max</code></td>
-<td>Highest value of suitable ocean depth range</td>
+<td>Highest suitable depth value</td>
 <td>Meters (negative when below sea level)</td>
 </tr>
 <tr class="odd">
@@ -590,7 +594,7 @@ div.csl-indent {
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
-<p>To use the <code>map_suitable_areas()</code> and <code>suitable_summmary</code> functions, let’s define the arguments for the two marine bivalves of interest based on their optimal growth conditions.</p>
+<p>To use the <code>map_suitable_areas()</code> and <code>suitable_summmary()</code> functions, let’s define the arguments for the two marine bivalves of interest based on their optimal growth conditions.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -660,23 +664,23 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suitable_summary</span>(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="uxpjirtseu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uxpjirtseu table {
+<div id="gsoqqibxop" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gsoqqibxop table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#uxpjirtseu thead, #uxpjirtseu tbody, #uxpjirtseu tfoot, #uxpjirtseu tr, #uxpjirtseu td, #uxpjirtseu th {
+#gsoqqibxop thead, #gsoqqibxop tbody, #gsoqqibxop tfoot, #gsoqqibxop tr, #gsoqqibxop td, #gsoqqibxop th {
   border-style: none;
 }
 
-#uxpjirtseu p {
+#gsoqqibxop p {
   margin: 0;
   padding: 0;
 }
 
-#uxpjirtseu .gt_table {
+#gsoqqibxop .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -702,12 +706,12 @@ div.csl-indent {
   border-left-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_caption {
+#gsoqqibxop .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#uxpjirtseu .gt_title {
+#gsoqqibxop .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -719,7 +723,7 @@ div.csl-indent {
   border-bottom-width: 0;
 }
 
-#uxpjirtseu .gt_subtitle {
+#gsoqqibxop .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -731,7 +735,7 @@ div.csl-indent {
   border-top-width: 0;
 }
 
-#uxpjirtseu .gt_heading {
+#gsoqqibxop .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -743,13 +747,13 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_bottom_border {
+#gsoqqibxop .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_col_headings {
+#gsoqqibxop .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -764,7 +768,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_col_heading {
+#gsoqqibxop .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -784,7 +788,7 @@ div.csl-indent {
   overflow-x: hidden;
 }
 
-#uxpjirtseu .gt_column_spanner_outer {
+#gsoqqibxop .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -796,15 +800,15 @@ div.csl-indent {
   padding-right: 4px;
 }
 
-#uxpjirtseu .gt_column_spanner_outer:first-child {
+#gsoqqibxop .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#uxpjirtseu .gt_column_spanner_outer:last-child {
+#gsoqqibxop .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#uxpjirtseu .gt_column_spanner {
+#gsoqqibxop .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -816,11 +820,11 @@ div.csl-indent {
   width: 100%;
 }
 
-#uxpjirtseu .gt_spanner_row {
+#gsoqqibxop .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#uxpjirtseu .gt_group_heading {
+#gsoqqibxop .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -846,7 +850,7 @@ div.csl-indent {
   text-align: left;
 }
 
-#uxpjirtseu .gt_empty_group_heading {
+#gsoqqibxop .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -861,15 +865,15 @@ div.csl-indent {
   vertical-align: middle;
 }
 
-#uxpjirtseu .gt_from_md > :first-child {
+#gsoqqibxop .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#uxpjirtseu .gt_from_md > :last-child {
+#gsoqqibxop .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#uxpjirtseu .gt_row {
+#gsoqqibxop .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -888,7 +892,7 @@ div.csl-indent {
   overflow-x: hidden;
 }
 
-#uxpjirtseu .gt_stub {
+#gsoqqibxop .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -901,7 +905,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#uxpjirtseu .gt_stub_row_group {
+#gsoqqibxop .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -915,15 +919,15 @@ div.csl-indent {
   vertical-align: top;
 }
 
-#uxpjirtseu .gt_row_group_first td {
+#gsoqqibxop .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#uxpjirtseu .gt_row_group_first th {
+#gsoqqibxop .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#uxpjirtseu .gt_summary_row {
+#gsoqqibxop .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -933,16 +937,16 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#uxpjirtseu .gt_first_summary_row {
+#gsoqqibxop .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_first_summary_row.thick {
+#gsoqqibxop .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#uxpjirtseu .gt_last_summary_row {
+#gsoqqibxop .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -952,7 +956,7 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_grand_summary_row {
+#gsoqqibxop .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -962,7 +966,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#uxpjirtseu .gt_first_grand_summary_row {
+#gsoqqibxop .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -972,7 +976,7 @@ div.csl-indent {
   border-top-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_last_grand_summary_row_top {
+#gsoqqibxop .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -982,11 +986,11 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_striped {
+#gsoqqibxop .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#uxpjirtseu .gt_table_body {
+#gsoqqibxop .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -995,7 +999,7 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_footnotes {
+#gsoqqibxop .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1009,7 +1013,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_footnote {
+#gsoqqibxop .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1018,7 +1022,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#uxpjirtseu .gt_sourcenotes {
+#gsoqqibxop .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1032,7 +1036,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#uxpjirtseu .gt_sourcenote {
+#gsoqqibxop .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1040,72 +1044,72 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#uxpjirtseu .gt_left {
+#gsoqqibxop .gt_left {
   text-align: left;
 }
 
-#uxpjirtseu .gt_center {
+#gsoqqibxop .gt_center {
   text-align: center;
 }
 
-#uxpjirtseu .gt_right {
+#gsoqqibxop .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#uxpjirtseu .gt_font_normal {
+#gsoqqibxop .gt_font_normal {
   font-weight: normal;
 }
 
-#uxpjirtseu .gt_font_bold {
+#gsoqqibxop .gt_font_bold {
   font-weight: bold;
 }
 
-#uxpjirtseu .gt_font_italic {
+#gsoqqibxop .gt_font_italic {
   font-style: italic;
 }
 
-#uxpjirtseu .gt_super {
+#gsoqqibxop .gt_super {
   font-size: 65%;
 }
 
-#uxpjirtseu .gt_footnote_marks {
+#gsoqqibxop .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#uxpjirtseu .gt_asterisk {
+#gsoqqibxop .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#uxpjirtseu .gt_indent_1 {
+#gsoqqibxop .gt_indent_1 {
   text-indent: 5px;
 }
 
-#uxpjirtseu .gt_indent_2 {
+#gsoqqibxop .gt_indent_2 {
   text-indent: 10px;
 }
 
-#uxpjirtseu .gt_indent_3 {
+#gsoqqibxop .gt_indent_3 {
   text-indent: 15px;
 }
 
-#uxpjirtseu .gt_indent_4 {
+#gsoqqibxop .gt_indent_4 {
   text-indent: 20px;
 }
 
-#uxpjirtseu .gt_indent_5 {
+#gsoqqibxop .gt_indent_5 {
   text-indent: 25px;
 }
 
-#uxpjirtseu .katex-display {
+#gsoqqibxop .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#uxpjirtseu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gsoqqibxop div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1150,7 +1154,7 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<p>While all west coast Exclusive Economic Zones have areas that are suitable for oyster aquaculture, the areas off the central and southern coast of California contain the greatest amount of suitable area. 4,373 square kilometers of suitable area were identified in the Central California Exclusive Economic Zone and 3,330 square kilometers of suitable area were identified in the Southern California Exclusive Economic Zone. Northern California has very little suitable area at only 323 square kilometers.</p>
+<p>While all west coast Exclusive Economic Zones have areas that are suitable for oyster aquaculture, the regions off the central and southern coast of California contain the greatest amount of suitable area. 4,374 square kilometers were identified in the Central California Exclusive Economic Zone and 3,330 square kilometers were identified in the Southern California Exclusive Economic Zone. Northern California has very little suitable area at only 324 square kilometers.</p>
 </section>
 <section id="yesso-scallop" class="level3">
 <h3 class="anchored" data-anchor-id="yesso-scallop">Yesso scallop</h3>
@@ -1174,23 +1178,23 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suitable_summary</span>(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="okdykkvsrx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#okdykkvsrx table {
+<div id="updtdtsvhf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#updtdtsvhf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#okdykkvsrx thead, #okdykkvsrx tbody, #okdykkvsrx tfoot, #okdykkvsrx tr, #okdykkvsrx td, #okdykkvsrx th {
+#updtdtsvhf thead, #updtdtsvhf tbody, #updtdtsvhf tfoot, #updtdtsvhf tr, #updtdtsvhf td, #updtdtsvhf th {
   border-style: none;
 }
 
-#okdykkvsrx p {
+#updtdtsvhf p {
   margin: 0;
   padding: 0;
 }
 
-#okdykkvsrx .gt_table {
+#updtdtsvhf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1216,12 +1220,12 @@ div.csl-indent {
   border-left-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_caption {
+#updtdtsvhf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#okdykkvsrx .gt_title {
+#updtdtsvhf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1233,7 +1237,7 @@ div.csl-indent {
   border-bottom-width: 0;
 }
 
-#okdykkvsrx .gt_subtitle {
+#updtdtsvhf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1245,7 +1249,7 @@ div.csl-indent {
   border-top-width: 0;
 }
 
-#okdykkvsrx .gt_heading {
+#updtdtsvhf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1257,13 +1261,13 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_bottom_border {
+#updtdtsvhf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_col_headings {
+#updtdtsvhf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1278,7 +1282,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_col_heading {
+#updtdtsvhf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1298,7 +1302,7 @@ div.csl-indent {
   overflow-x: hidden;
 }
 
-#okdykkvsrx .gt_column_spanner_outer {
+#updtdtsvhf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1310,15 +1314,15 @@ div.csl-indent {
   padding-right: 4px;
 }
 
-#okdykkvsrx .gt_column_spanner_outer:first-child {
+#updtdtsvhf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#okdykkvsrx .gt_column_spanner_outer:last-child {
+#updtdtsvhf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#okdykkvsrx .gt_column_spanner {
+#updtdtsvhf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1330,11 +1334,11 @@ div.csl-indent {
   width: 100%;
 }
 
-#okdykkvsrx .gt_spanner_row {
+#updtdtsvhf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#okdykkvsrx .gt_group_heading {
+#updtdtsvhf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1360,7 +1364,7 @@ div.csl-indent {
   text-align: left;
 }
 
-#okdykkvsrx .gt_empty_group_heading {
+#updtdtsvhf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1375,15 +1379,15 @@ div.csl-indent {
   vertical-align: middle;
 }
 
-#okdykkvsrx .gt_from_md > :first-child {
+#updtdtsvhf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#okdykkvsrx .gt_from_md > :last-child {
+#updtdtsvhf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#okdykkvsrx .gt_row {
+#updtdtsvhf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1402,7 +1406,7 @@ div.csl-indent {
   overflow-x: hidden;
 }
 
-#okdykkvsrx .gt_stub {
+#updtdtsvhf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1415,7 +1419,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#okdykkvsrx .gt_stub_row_group {
+#updtdtsvhf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1429,15 +1433,15 @@ div.csl-indent {
   vertical-align: top;
 }
 
-#okdykkvsrx .gt_row_group_first td {
+#updtdtsvhf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#okdykkvsrx .gt_row_group_first th {
+#updtdtsvhf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#okdykkvsrx .gt_summary_row {
+#updtdtsvhf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1447,16 +1451,16 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#okdykkvsrx .gt_first_summary_row {
+#updtdtsvhf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_first_summary_row.thick {
+#updtdtsvhf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#okdykkvsrx .gt_last_summary_row {
+#updtdtsvhf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1466,7 +1470,7 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_grand_summary_row {
+#updtdtsvhf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1476,7 +1480,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#okdykkvsrx .gt_first_grand_summary_row {
+#updtdtsvhf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1486,7 +1490,7 @@ div.csl-indent {
   border-top-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_last_grand_summary_row_top {
+#updtdtsvhf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1496,11 +1500,11 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_striped {
+#updtdtsvhf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#okdykkvsrx .gt_table_body {
+#updtdtsvhf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1509,7 +1513,7 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_footnotes {
+#updtdtsvhf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1523,7 +1527,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_footnote {
+#updtdtsvhf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1532,7 +1536,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#okdykkvsrx .gt_sourcenotes {
+#updtdtsvhf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1546,7 +1550,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#okdykkvsrx .gt_sourcenote {
+#updtdtsvhf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1554,72 +1558,72 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#okdykkvsrx .gt_left {
+#updtdtsvhf .gt_left {
   text-align: left;
 }
 
-#okdykkvsrx .gt_center {
+#updtdtsvhf .gt_center {
   text-align: center;
 }
 
-#okdykkvsrx .gt_right {
+#updtdtsvhf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#okdykkvsrx .gt_font_normal {
+#updtdtsvhf .gt_font_normal {
   font-weight: normal;
 }
 
-#okdykkvsrx .gt_font_bold {
+#updtdtsvhf .gt_font_bold {
   font-weight: bold;
 }
 
-#okdykkvsrx .gt_font_italic {
+#updtdtsvhf .gt_font_italic {
   font-style: italic;
 }
 
-#okdykkvsrx .gt_super {
+#updtdtsvhf .gt_super {
   font-size: 65%;
 }
 
-#okdykkvsrx .gt_footnote_marks {
+#updtdtsvhf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#okdykkvsrx .gt_asterisk {
+#updtdtsvhf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#okdykkvsrx .gt_indent_1 {
+#updtdtsvhf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#okdykkvsrx .gt_indent_2 {
+#updtdtsvhf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#okdykkvsrx .gt_indent_3 {
+#updtdtsvhf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#okdykkvsrx .gt_indent_4 {
+#updtdtsvhf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#okdykkvsrx .gt_indent_5 {
+#updtdtsvhf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#okdykkvsrx .katex-display {
+#updtdtsvhf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#okdykkvsrx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#updtdtsvhf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1664,11 +1668,23 @@ div.csl-indent {
 </div>
 </div>
 </div>
-<p>Each of the west coast Exclusive Economic Zones contain at least 4,000 square kilometers of area suitable for Yesso scallop aquaculture. The Washington Exclusive Economic Zone ranked the highest, with a total of 10,176 square kilometers of area suitable for Yesso scallop aquaculture identified.</p>
+<p>Each of the west coast Exclusive Economic Zones contain at least 4,000 square kilometers of area suitable for Yesso scallop aquaculture. The Washington Exclusive Economic Zone ranked the highest, with a total of 10,176 square kilometers of suitable area identified.</p>
 </section>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>The <code>map_suitable_areas()</code> and <code>suitable_summary()</code> functions created through this analytical workflow quickly evaluate U.S. west coast Exclusive Economic Zones for their marine aquaculture habitat suitability using simple temperature and depth inputs.</p>
+<p>Both oysters and Yesso scallop showed promise as candidates for U.S. west coast aquaculture:</p>
+<ul>
+<li><p><strong>Oysters:</strong> Approximately 12,500 square kilometers of suitable habitat was identified across the EEZ regions, with central California demonstrating the most aquaculture potential.</p></li>
+<li><p><strong>Yesso scallop:</strong> Approximately 34,000 square kilometers of suitable habitat was identified across the EEZ regions. The Washington region contained the most suitable area at just over 10,000 square kilometers.</p></li>
+</ul>
+<p>While this analysis focused on bivalves due to their sustainable aquaculture potential and important roles in coastal ecosystems <span class="citation" data-cites="sustainabile-aquaculture">(<a href="#ref-sustainabile-aquaculture" role="doc-biblioref">NOAA Fisheries 2020</a>)</span>, the functions were designed to provide U.S. west coast marine aquaculture habitat suitability results for any species of interest.</p>
+<section id="limitations" class="level3">
+<h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
+<p>Although these results make a strong case for further exploration of U.S. west coast Exclusive Economic Zone aquaculture potential, they should not be viewed as a complete method for evaluating habitat suitability. Ocean temperature and depth represent only a portion of each species’ survival requirements and do not fully describe habitat.</p>
+<p>The data sources themselves also introduce potential limitations: sea surface temperature data values were averaged over a five year range (2008 to 2012) and depth resolution was limited to the resolution of the sea surface temperature data. Seasonal shifts in temperature and finer resolution depth variation may impact habiatat suitability and were not captured in this analysis.</p>
+</section>
 </section>
 <section id="acknowledgements" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>

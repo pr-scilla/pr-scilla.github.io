@@ -49,7 +49,7 @@ To read the data and perform the analysis, the following R packages are used:
 - `terra`: for handling raster data
 - `tidyverse`: for data manipulation
 - `tmap`: for creating map visualizations
--`gt`: for table formatting
+- `gt`: for table formatting
 
 ```{r}
 #| output: false
@@ -149,7 +149,7 @@ The `map_suitable_areas()` function is created to visualize suitability of U.S. 
 
 3. Rasterize Exclusive Economic Zone data and assign cell values to represent the region ID for each U.S. west coast zone
 
-4. Calculate square kilometers of raster cells identifying suitable areas, mask raster cells based on suitability for the species of interest, then sum the suitable area by EEZ region
+4. Calculate area (in square kilometers) of cells identifying suitable surface temperature _and_ depth values, mask raster cells based on suitability for the species of interest, then sum the suitable area by EEZ region
 
 5. Join raster of summed suitable area by Exclusive Economic Zone region to EEZ vector data
 
@@ -235,8 +235,8 @@ Visualizations for *any* aquaculture species of interest can be generated using 
 |-------|-------|-------|
 | `temp_min` | Minimum suitable sea surface temperature | Degrees Celsius |
 | `temp_max`| Maximum suitable sea surface temperature | Degrees Celsius |
-| `depth_min` | Lowest value of suitable ocean depth range | Meters (negative when below sea level)  |
-| `depth_max` | Highest value of suitable ocean depth range |  Meters (negative when below sea level)   |
+| `depth_min` | Lowest suitable depth value | Meters (negative when below sea level)  |
+| `depth_max` | Highest suitable depth value |  Meters (negative when below sea level)   |
 | `species`  | Name of species of interest  | N/A  |
 
 ### The `suitable_summary()` Function
@@ -304,7 +304,7 @@ suitable_summary <- function(temp_min, temp_max, depth_min, depth_max, species){
 
 ## Results
 
-To use the `map_suitable_areas()` and `suitable_summmary` functions, let's define the arguments for the two marine bivalves of interest based on their optimal growth conditions.
+To use the `map_suitable_areas()` and `suitable_summmary()` functions, let's define the arguments for the two marine bivalves of interest based on their optimal growth conditions.
 
 |`species`|`temp_min`|`temp_max`|`depth_min`|`depth_max` |
 |------|------|-----|------|------|
@@ -348,7 +348,7 @@ map_suitable_areas(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_de
 suitable_summary(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)
 ```
 
-While all west coast Exclusive Economic Zones have areas that are suitable for oyster aquaculture, the areas off the central and southern coast of California contain the greatest amount of suitable area. 4,374 square kilometers of suitable area were identified in the Central California Exclusive Economic Zone and 3,330 square kilometers of suitable area were identified in the Southern California Exclusive Economic Zone. Northern California has very little suitable area at only 324 square kilometers.
+While all west coast Exclusive Economic Zones have areas that are suitable for oyster aquaculture, the regions off the central and southern coast of California contain the greatest amount of suitable area. 4,374 square kilometers were identified in the Central California Exclusive Economic Zone and 3,330 square kilometers were identified in the Southern California Exclusive Economic Zone. Northern California has very little suitable area at only 324 square kilometers.
 
 ### Yesso scallop
 
@@ -369,12 +369,25 @@ map_suitable_areas(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallo
 suitable_summary(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)
 ```
 
-Each of the west coast Exclusive Economic Zones contain at least 4,000 square kilometers of area suitable for Yesso scallop aquaculture. The Washington Exclusive Economic Zone ranked the highest, with a total of 10,176 square kilometers of area suitable for Yesso scallop aquaculture identified.
+Each of the west coast Exclusive Economic Zones contain at least 4,000 square kilometers of area suitable for Yesso scallop aquaculture. The Washington Exclusive Economic Zone ranked the highest, with a total of 10,176 square kilometers of suitable area identified.
 
 ## Discussion
 
+The `map_suitable_areas()` and `suitable_summary()` functions created through this analytical workflow quickly evaluate U.S. west coast Exclusive Economic Zones for their marine aquaculture habitat suitability using simple temperature and depth inputs.
+
+Both oysters and Yesso scallop showed promise as candidates for U.S. west coast aquaculture:
+
+- **Oysters:** Approximately 12,500 square kilometers of suitable habitat was identified across the EEZ regions, with central California demonstrating the most aquaculture potential. 
+
+- **Yesso scallop:** Approximately 34,000 square kilometers of suitable habitat was identified across the EEZ regions. The Washington region contained the most suitable area at just over 10,000 square kilometers.
+
+While this analysis focused on bivalves due to their sustainable aquaculture potential and important roles in coastal ecosystems [@sustainabile-aquaculture], the functions were designed to provide U.S. west coast marine aquaculture habitat suitability results for any species of interest.
 
 ### Limitations
+
+Although these results make a strong case for further exploration of U.S. west coast Exclusive Economic Zone aquaculture potential, they should not be viewed as a complete method for evaluating habitat suitability. Ocean temperature and depth represent only a portion of each species' survival requirements and do not fully describe habitat.
+
+The data sources themselves also introduce potential limitations: sea surface temperature data values were averaged over a five year range (2008 to 2012) and depth resolution was limited to the resolution of the sea surface temperature data. Seasonal shifts in temperature and finer resolution depth variation may impact habiatat suitability and were not captured in this analysis. 
 
 ## Acknowledgements 
 
