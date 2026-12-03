@@ -1,6 +1,6 @@
 ---
 title: "Farming the Pacific: Shellfish Aquaculture Potential Along the U.S. West Coast"
-description: "Analysing the suitability of United States west coast Exclusive Economic Zones for bivalve shellfish aquaculture"
+description: "Analysing the suitability of United States west coast Exclusive Economic Zones for marine bivalve aquaculture"
 date: 12-2-2026
 categories: [Aquaculture, R, MEDS]
 citation:
@@ -8,7 +8,6 @@ citation:
 bibliography: references.bib
 image: oyster_aquaculture.jpg
 code-fold: true
-#draft: true
 ---
 ![Sorted oysters in crates](oyster_aquaculture.jpg)
 
@@ -22,9 +21,9 @@ Thoughtfully managed marine aquaculture has the potential to increase food produ
 
 ### Research Question
 
-**Which United States west coast Exclusive Economic Zones are suitable for shellfish aquaculture?**
+**Which United States west coast Exclusive Economic Zones are most suitable for oyster and Yesso scallop aquaculture?**
 
-This analysis uses geospatial data to investigate which Exclusive Economic Zones on the west coast of the United States have suitable sea surface temperatures and depth values for developing marine aquaculture for two types of marine bivalves: oysters and Yesso scallop (*Mizuhopecten yessoensis*). 
+This analysis uses geospatial data to investigate which Exclusive Economic Zones on the west coast of the United States have the most suitable sea surface temperatures and depth values for developing marine aquaculture for two types of marine bivalves: oysters and Yesso scallop (*Mizuhopecten yessoensis*). 
 
 ## Data Sources
 
@@ -50,6 +49,7 @@ To read the data and perform the analysis, the following R packages are used:
 - `terra`: for handling raster data
 - `tidyverse`: for data manipulation
 - `tmap`: for creating map visualizations
+-`gt`: for table formatting
 
 ```{r}
 #| output: false
@@ -57,12 +57,14 @@ To read the data and perform the analysis, the following R packages are used:
 library(sf)       
 library(terra)      
 library(tidyverse)
-library(tmap)       
+library(tmap)  
+library(gt)     
 ```
 
-### Load and Prepare Data
+### Load Data
 
 First, all geospatial data is loaded. 
+
 ```{r}
 #| code-summary: "Load Data"
 #| output: False
@@ -83,6 +85,37 @@ ocean_depth <- terra::rast('data/depth.tif')
 eez <- sf::st_read('data/wc_regions_clean.shp')
 ```
 
+- **Sea Surface Temperature:** Average annual sea surface tempertature raster data for each year from 2008 to 2012 is loaded and stacked. Different marine aquaculture species have varying temperature requirements for optimal growth.
+
+- **Ocean Depth (Bathymetry):** Each aquaculture species requires specific depth ranges to thrive. The ocean depth raster data is loaded and will later be manipulated to match the extent and resolution of the sea surface temperature raster data.
+
+- **United States West Coast Exclusive Economic Zones:** The shapefile containing boundary data for the United States west coast Exclusive Economic zones is loaded and will be used to visualize suitable aquaculture areas off the contiguous U.S. west coast.
+
+When working with multiple geospatial data files, it is important to understand which coordinate reference systems (CRS) are used to avoid conflicts later in the analysis. Let's verify that all data sources are using the same CRS.
+
+```{r}
+# Check if sea surface temperature and ocean depth raster CRSs match
+
+if(st_crs(sst_2008_to_2012) == st_crs(ocean_depth)) {
+  print('The sea surface temperature and ocean depth rasters share the same CRS.')
+}else{
+  warning('CRS do not match')
+  print(paste('sst_2008_to_2012 CRS is', st_crs(sst_2008_to_2012)))
+  print(paste('ocean_depth CRS is', st_crs(ocean_depth)))
+}
+
+# Check if Exclusive Economic Zone data and sea surface temperature data CRSs match
+if(st_crs(eez) == st_crs(sst_2008_to_2012)) {
+  print('The sea surface temperature raster and Exclusive Economic Zone vector share the same CRS.')
+}else{
+  warning('CRS do not match')
+  print(paste('eez CRS is', st_crs(eez)))
+  print(paste('sst_2008_to_2012 CRS is', st_crs(sst_2008_to_2012)))
+}
+```
+
+### Prepare Data
+
 Sea surface temperature data for each year from 2008 to 2012 is combined, averaged, and converted to degrees Celsius.
 
 ```{r}
@@ -94,7 +127,7 @@ sst_mean <- terra::app(sst_2008_to_2012, fun = mean, na.rm = TRUE)
 sst_mean_celcius <- sst_mean - 273.15
 ```
 
-Ocean depth data is cropped to match the extent of the sea surface temperature data and the raster resolution is adjusted to match the sea surface temperature resolution.
+Ocean depth data is cropped to match the extent of the sea surface temperature data and the raster resolution is adjusted to match the sea surface temperature raster resolution.
 
 ```{r}
 #| code-summary: "Process Ocean Depth Data"
@@ -106,7 +139,22 @@ ocean_depth <- crop(ocean_depth, sst_mean_celcius)
 ocean_depth_resampled <- resample(ocean_depth, sst_mean_celcius, method = 'bilinear')
 ```
 
-### The `map_suitable_areas()` Function
+### The `map_suitable_areas()` Function 
+
+The `map_suitable_areas()` function is created to visualize suitability of U.S. west coast Exclusive Economic Zones for marine aquaculture based on optimal sea surface temperature and depth value ranges for any species of interest. The function performs the following data processing steps:
+
+1. Classify areas where sea surface temperature and ocean depth are suitable for the species of interest using reclassification matrices
+
+2. Use map algebra to create a new raster where cells identify suitable areas for the species of interest based on surface temperature and depth values
+
+3. Rasterize Exclusive Economic Zone data and assign cell values to represent the region ID for each U.S. west coast zone
+
+4. Calculate square kilometers of raster cells identifying suitable areas, mask raster cells based on suitability for the species of interest, then sum the suitable area by EEZ region
+
+5. Join raster of summed suitable area by Exclusive Economic Zone region to EEZ vector data
+
+6. Map Exclusive Economic Zone aquaculture suitability for the species of interest
+
 
 ```{r}
 #| code-summary: "Create map_suitable_areas() Function"
@@ -179,19 +227,111 @@ map_suitable_areas <- function(temp_min, temp_max, depth_min, depth_max, species
 }
 ```
 
+**How to Use the `map_suitable_areas()` Function**
 
-The `map_suitable_areas()` function uses the processed sea surface temperature raster, ocean depth raster, and EEZ vector data to generate maps displaying the amount of west coast EEZ area suitable for aquaculture. Visualizations for *any* aquaculture species of interest can be generated using the following arguments as inputs:
+Visualizations for *any* aquaculture species of interest can be generated using the following arguments as inputs in the `map_suitable_areas()` function:
 
 | Argument | Description | Units |
 |-------|-------|-------|
 | `temp_min` | Minimum suitable sea surface temperature | Degrees Celsius |
 | `temp_max`| Maximum suitable sea surface temperature | Degrees Celsius |
-| `depth_min` | Minimum suitable ocean depth | Meters     |
-| `depth_min` | Maximum suitable ocean depth |  Meters    |
+| `depth_min` | Lowest value of suitable ocean depth range | Meters (negative when below sea level)  |
+| `depth_max` | Highest value of suitable ocean depth range |  Meters (negative when below sea level)   |
 | `species`  | Name of species of interest  | N/A  |
 
+### The `suitable_summary()` Function
+
+The `suitable_summary ()` function is created to generate a summary table organizing U.S. west coast Exclusive Economic Zones by their suitable area for marine aquaculture for any species of interest. It performs the same data processing steps and takes the same arguments as the `map_suitable_areas()` function.
+
+```{r}
+#| code-summary: "Create suitable_summary() Function"
+suitable_summary <- function(temp_min, temp_max, depth_min, depth_max, species){
+
+  # Define reclassification matrix for sea surface temperature
+  sst_rcl <- matrix(c(-Inf, temp_min, 0,
+                temp_min, temp_max, 1,
+                temp_max, Inf, 0),
+                ncol = 3, byrow = TRUE)
+  
+  # Define reclassification matrix for ocean depth
+  depth_rcl <- matrix(c(-Inf, depth_min, 0,
+                depth_min, depth_max, 1,
+                depth_max, Inf, 0),
+                ncol = 3, byrow = TRUE)
+  
+  # Classify areas where sea surface temperature is suitable for species
+  sst_suitable <- classify(sst_mean_celcius, rcl = sst_rcl)
+
+  # Classify areas where depth is suitable for species
+  depth_suitable <- classify(ocean_depth_resampled, rcl = depth_rcl)
+
+  # Stack rasters
+  suitable_sites <- c(sst_suitable, depth_suitable) 
+    
+  # Create new raster where sea surface temperature and depth are suitable for species
+  suitable_sites <- lapp(suitable_sites, fun = function(s, d) (s*d))
+
+  # Rasterize Exclusive Economic Zone data and set region ID as cell values
+  eez_raster <- rasterize(eez, suitable_sites, field = "rgn_id")
+
+  # Calculate area of suitable sites for aquaculture in square kilometers
+  suitable_sites_area <- cellSize(suitable_sites, unit = 'km', mask = TRUE)
+
+  # Mask cells in suitable_sites_area based on suitable_sites, change value of masked cells to 0
+  suitable_sites_area <- mask(suitable_sites_area, suitable_sites, maskvalues = 0)
+
+  # Sum area of suitable sites by eez region 
+  suitable_area_by_eez <- zonal(suitable_sites_area, eez_raster, fun = 'sum', na.rm = TRUE)
+
+  # Join suitable_area_by_ez with original eez data
+  suitable_area_by_eez <- tibble(suitable_area_by_eez)
+
+  suitability_ranking <- inner_join(suitable_area_by_eez, eez, by = 'rgn_id') |> 
+  mutate(`EEZ Region` = rgn) |> # Rename rgn to EEZ Region
+  mutate(`Suitable Area, km` = as.integer(area)) |> # Assign area column values to Suitable Area, km column
+  st_drop_geometry() |>
+  select(-c(area, rgn_key, area_m2, area_km2, geometry, rgn_id, rgn)) |> # Remove unwanted columns
+  arrange(desc(`Suitable Area, km`)) |> # Sort dataframe by suitable area values
+  gt() |>
+  tab_header(
+    title = 'West Coast Exclusive Economic Zones',
+    subtitle = paste('Sorted by Suitable Area for', species, 'Aquaculture')
+  )
+
+  suitability_ranking
+}
+```
 
 ## Results
+
+To use the `map_suitable_areas()` function, let's define the arguments for the two marine bivalves of interest based on their optimal growth conditions.
+
+|`species`|`temp_min`|`temp_max`|`depth_min`|`depth_max` |
+|------|------|-----|------|------|
+| Oyster | 11 | 30 | -70 | 0 |
+| Yesso Scallop | 7 | 17 | -100 | 0 |
+
+```{r}
+#| code-summary: "Define Bivalve Suitable Conditions"
+# Define oyster suitable growing conditions values
+
+oyster_name <- "Oyster"
+oyster_temp_min <- 11
+oyster_temp_max <- 30
+oyster_depth_min <- -70
+oyster_depth_max <- 0
+
+# Define Yesso scallop suitable growing conditions values
+
+scallop_name <- "Yesso Scallop"
+scallop_temp_min <- 7
+scallop_temp_max <- 17
+scallop_depth_min <- -100
+scallop_depth_max <- 0
+```
+
+### Oysters
+
 
 ## Discussion
 
