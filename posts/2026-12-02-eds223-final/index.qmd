@@ -288,7 +288,7 @@ suitable_summary <- function(temp_min, temp_max, depth_min, depth_max, species){
 
   suitability_ranking <- inner_join(suitable_area_by_eez, eez, by = 'rgn_id') |> 
   mutate(`EEZ Region` = rgn) |> # Rename rgn to EEZ Region
-  mutate(`Suitable Area, km` = as.integer(area)) |> # Assign area column values to Suitable Area, km column
+  mutate(`Suitable Area, km` = round(area)) |> # Assign area column values to Suitable Area, km column
   st_drop_geometry() |>
   select(-c(area, rgn_key, area_m2, area_km2, geometry, rgn_id, rgn)) |> # Remove unwanted columns
   arrange(desc(`Suitable Area, km`)) |> # Sort dataframe by suitable area values
@@ -304,7 +304,7 @@ suitable_summary <- function(temp_min, temp_max, depth_min, depth_max, species){
 
 ## Results
 
-To use the `map_suitable_areas()` function, let's define the arguments for the two marine bivalves of interest based on their optimal growth conditions.
+To use the `map_suitable_areas()` and `suitable_summmary` functions, let's define the arguments for the two marine bivalves of interest based on their optimal growth conditions.
 
 |`species`|`temp_min`|`temp_max`|`depth_min`|`depth_max` |
 |------|------|-----|------|------|
@@ -312,7 +312,7 @@ To use the `map_suitable_areas()` function, let's define the arguments for the t
 | Yesso Scallop | 7 | 17 | -100 | 0 |
 
 ```{r}
-#| code-summary: "Define Bivalve Suitable Conditions"
+#| code-summary: "Define Suitable Conditions"
 # Define oyster suitable growing conditions values
 
 oyster_name <- "Oyster"
@@ -332,8 +332,49 @@ scallop_depth_max <- 0
 
 ### Oysters
 
+Let's visualize suitable locations for oyster aquaculture and create a summary table.
+```{r}
+#| code-summary: "Map Areas Suitable for Oyster Aquaculture"
+#| warning: false
+#| fig-width: 9
+#| fig-height: 9
+#| out-width: "100%"
+map_suitable_areas(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)
+```
+
+```{r}
+#| code-summary: "Summarize Areas Suitable for Oyster Aquaculture"
+#| warning: false
+suitable_summary(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)
+```
+
+While all west coast Exclusive Economic Zones have areas that are suitable for oyster aquaculture, the areas off the central and southern coast of California contain the greatest amount of suitable area. 4,374 square kilometers of suitable area were identified in the Central California Exclusive Economic Zone and 3,330 square kilometers of suitable area were identified in the Southern California Exclusive Economic Zone. Northern California has very little suitable area at only 324 square kilometers.
+
+### Yesso scallop
+
+Let's visualize suitable locations for Yesso scallop aquaculture and create a summary table.
+
+```{r}
+#| code-summary: "Map Areas Suitable for Oyster Aquaculture"
+#| warning: false
+#| fig-width: 9
+#| fig-height: 9
+#| out-width: "100%"
+map_suitable_areas(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)
+```
+
+```{r}
+#| code-summary: "Summarize Areas Suitable for Oyster Aquaculture"
+#| warning: false
+suitable_summary(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)
+```
+
+Each of the west coast Exclusive Economic Zones contain at least 4,000 square kilometers of area suitable for Yesso scallop aquaculture. The Washington Exclusive Economic Zone ranked the highest, with a total of 10,176 square kilometers of area suitable for Yesso scallop aquaculture identified.
 
 ## Discussion
+
+
+### Limitations
 
 ## Acknowledgements 
 
