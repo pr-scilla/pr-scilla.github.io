@@ -86,6 +86,8 @@ First, let's import the Eaton and Palisades fire perimeter data and perform prel
 
 Before working with geospatial data, it is important to understand which coordinate reference system (CRS) is used, and whether that CRS is geographic (uses angular units, such as degrees) or projected (uses linear units, such as meters).
 ```{python}
+#| code-fold: true
+#| code-summary: "Load and Explore Fire Perimeter Data"
 # Load Eaton and Palisades perimeters
 eaton = gpd.read_file('data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp')
 
@@ -116,6 +118,8 @@ for data, name in zip(df, fire):
 
 Let's explore the column names and data types in the Eaton and Palisades fire perimeter GeoDataFrames.
 ```{python}
+#| code-fold: true
+#| code-summary: "Fire Perimeter Data Information"
 # Examine column names and information in perimeter dataframes
 print(f"Eaton perimeter dataframe\n{eaton.info()}")
 print(f"Palisades perimeter dataframe\n{palisades.info()}")
