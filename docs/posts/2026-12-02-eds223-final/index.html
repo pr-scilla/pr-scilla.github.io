@@ -2,13 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Priscilla Pierce">
 <meta name="dcterms.date" content="2026-12-02">
-<meta name="description" content="Analysing the suitability of United States west coast Exclusive Economic Zones for bivalve shellfish aquaculture">
+<meta name="description" content="Analysing the suitability of United States west coast Exclusive Economic Zones for marine bivalve aquaculture">
 
 <title>Farming the Pacific: Shellfish Aquaculture Potential Along the U.S. West Coast – Priscilla Pierce</title>
 <style>
@@ -99,10 +99,10 @@ div.csl-indent {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-ecc165d763dedf8fba29992e9aa057ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-bdb63c16cb3abaeb7623d67aed146650.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -181,7 +181,7 @@ div.csl-indent {
       <h1 class="title">Farming the Pacific: Shellfish Aquaculture Potential Along the U.S. West Coast</h1>
                   <div>
         <div class="description">
-          Analysing the suitability of United States west coast Exclusive Economic Zones for bivalve shellfish aquaculture
+          Analysing the suitability of United States west coast Exclusive Economic Zones for marine bivalve aquaculture
         </div>
       </div>
                           <div class="quarto-categories">
@@ -238,11 +238,20 @@ div.csl-indent {
   <li><a href="#data-processing-and-analysis" id="toc-data-processing-and-analysis" class="nav-link" data-scroll-target="#data-processing-and-analysis">Data Processing and Analysis</a>
   <ul class="collapse">
   <li><a href="#load-r-packages" id="toc-load-r-packages" class="nav-link" data-scroll-target="#load-r-packages">Load R Packages</a></li>
-  <li><a href="#load-and-prepare-data" id="toc-load-and-prepare-data" class="nav-link" data-scroll-target="#load-and-prepare-data">Load and Prepare Data</a></li>
+  <li><a href="#load-data" id="toc-load-data" class="nav-link" data-scroll-target="#load-data">Load Data</a></li>
+  <li><a href="#prepare-data" id="toc-prepare-data" class="nav-link" data-scroll-target="#prepare-data">Prepare Data</a></li>
   <li><a href="#the-map_suitable_areas-function" id="toc-the-map_suitable_areas-function" class="nav-link" data-scroll-target="#the-map_suitable_areas-function">The <code>map_suitable_areas()</code> Function</a></li>
+  <li><a href="#the-suitable_summary-function" id="toc-the-suitable_summary-function" class="nav-link" data-scroll-target="#the-suitable_summary-function">The <code>suitable_summary()</code> Function</a></li>
   </ul></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#oysters" id="toc-oysters" class="nav-link" data-scroll-target="#oysters">Oysters</a></li>
+  <li><a href="#yesso-scallop" id="toc-yesso-scallop" class="nav-link" data-scroll-target="#yesso-scallop">Yesso scallop</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a>
+  <ul class="collapse">
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  </ul></li>
   <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
   </ul>
 </nav>
@@ -267,8 +276,8 @@ div.csl-indent {
 <p>Thoughtfully managed marine aquaculture has the potential to increase food production, improve food security, and promote economic growth while reducing pressure on limited land and freshwater resources. Sustainable bivalve shellfish aquaculture can even introduce ecosystem benefits by improving water quality, providing habitat for other organisms, and preventing shoreline erosion <span class="citation" data-cites="sustainabile-aquaculture">(<a href="#ref-sustainabile-aquaculture" role="doc-biblioref">NOAA Fisheries 2020</a>)</span>.</p>
 <section id="research-question" class="level3">
 <h3 class="anchored" data-anchor-id="research-question">Research Question</h3>
-<p><strong>Which United States west coast Exclusive Economic Zones are suitable for shellfish aquaculture?</strong></p>
-<p>This analysis uses geospatial data to investigate which Exclusive Economic Zones on the west coast of the United States have suitable sea surface temperatures and depth values for developing marine aquaculture for two types of marine bivalves: oysters and Yesso scallop (<em>Mizuhopecten yessoensis</em>).</p>
+<p><strong>Which United States west coast Exclusive Economic Zones are most suitable for oyster and Yesso scallop aquaculture?</strong></p>
+<p>This analysis uses geospatial data to investigate which Exclusive Economic Zones on the west coast of the United States have the most suitable sea surface temperatures and depth values for developing marine aquaculture for two types of marine bivalves: oysters and Yesso scallop (<em>Mizuhopecten yessoensis</em>).</p>
 </section>
 </section>
 <section id="data-sources" class="level2">
@@ -292,6 +301,7 @@ div.csl-indent {
 <li><code>terra</code>: for handling raster data</li>
 <li><code>tidyverse</code>: for data manipulation</li>
 <li><code>tmap</code>: for creating map visualizations</li>
+<li><code>gt</code>: for table formatting</li>
 </ul>
 <div class="cell">
 <details class="code-fold">
@@ -300,12 +310,13 @@ div.csl-indent {
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)       </span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)      </span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)       </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)  </span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)     </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
-<section id="load-and-prepare-data" class="level3">
-<h3 class="anchored" data-anchor-id="load-and-prepare-data">Load and Prepare Data</h3>
+<section id="load-data" class="level3">
+<h3 class="anchored" data-anchor-id="load-data">Load Data</h3>
 <p>First, all geospatial data is loaded.</p>
 <div class="cell">
 <details class="code-fold">
@@ -327,103 +338,153 @@ div.csl-indent {
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>eez <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="st">'data/wc_regions_clean.shp'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<ul>
+<li><p><strong>Sea Surface Temperature:</strong> Average annual sea surface tempertature raster data for each year from 2008 to 2012 is loaded and stacked. Different marine aquaculture species have varying temperature requirements for optimal growth.</p></li>
+<li><p><strong>Ocean Depth (Bathymetry):</strong> Each aquaculture species requires specific depth ranges to thrive. The ocean depth raster data is loaded and will later be manipulated to match the extent and resolution of the sea surface temperature raster data.</p></li>
+<li><p><strong>United States West Coast Exclusive Economic Zones:</strong> The shapefile containing boundary data for the United States west coast Exclusive Economic zones is loaded and will be used to visualize suitable aquaculture areas off the contiguous U.S. west coast.</p></li>
+</ul>
+<p>When working with multiple geospatial data files, it is important to understand which coordinate reference systems (CRS) are used to avoid conflicts later in the analysis. Let’s verify that all data sources are using the same CRS.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check if sea surface temperature and ocean depth raster CRSs match</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="fu">st_crs</span>(sst_2008_to_2012) <span class="sc">==</span> <span class="fu">st_crs</span>(ocean_depth)) {</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">'The sea surface temperature and ocean depth rasters share the same CRS.'</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>}<span class="cf">else</span>{</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">warning</span>(<span class="st">'CRS do not match'</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">'sst_2008_to_2012 CRS is'</span>, <span class="fu">st_crs</span>(sst_2008_to_2012)))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">'ocean_depth CRS is'</span>, <span class="fu">st_crs</span>(ocean_depth)))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "The sea surface temperature and ocean depth rasters share the same CRS."</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check if Exclusive Economic Zone data and sea surface temperature data CRSs match</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="fu">st_crs</span>(eez) <span class="sc">==</span> <span class="fu">st_crs</span>(sst_2008_to_2012)) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">'The sea surface temperature raster and Exclusive Economic Zone vector share the same CRS.'</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>}<span class="cf">else</span>{</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">warning</span>(<span class="st">'CRS do not match'</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">'eez CRS is'</span>, <span class="fu">st_crs</span>(eez)))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">paste</span>(<span class="st">'sst_2008_to_2012 CRS is'</span>, <span class="fu">st_crs</span>(sst_2008_to_2012)))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "The sea surface temperature raster and Exclusive Economic Zone vector share the same CRS."</code></pre>
+</div>
+</div>
+</section>
+<section id="prepare-data" class="level3">
+<h3 class="anchored" data-anchor-id="prepare-data">Prepare Data</h3>
 <p>Sea surface temperature data for each year from 2008 to 2012 is combined, averaged, and converted to degrees Celsius.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Process Sea Surface Temperature Data</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create single raster of average sea surface temperature</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sst_mean <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">app</span>(sst_2008_to_2012, <span class="at">fun =</span> mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert mean sea surface temperature to degrees C</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>sst_mean_celcius <span class="ot">&lt;-</span> sst_mean <span class="sc">-</span> <span class="fl">273.15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create single raster of average sea surface temperature</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sst_mean <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">app</span>(sst_2008_to_2012, <span class="at">fun =</span> mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert mean sea surface temperature to degrees C</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>sst_mean_celcius <span class="ot">&lt;-</span> sst_mean <span class="sc">-</span> <span class="fl">273.15</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Ocean depth data is cropped to match the extent of the sea surface temperature data and the raster resolution is adjusted to match the sea surface temperature resolution.</p>
+<p>Ocean depth data is cropped to match the extent of the sea surface temperature data and the raster resolution is adjusted to match the sea surface temperature raster resolution.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Process Ocean Depth Data</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop ocean depth raster</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ocean_depth <span class="ot">&lt;-</span> <span class="fu">crop</span>(ocean_depth, sst_mean_celcius)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Use bilinear method to resample ocean_depth and match sst_mean_celcius resolution</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ocean_depth_resampled <span class="ot">&lt;-</span> <span class="fu">resample</span>(ocean_depth, sst_mean_celcius, <span class="at">method =</span> <span class="st">'bilinear'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop ocean depth raster</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ocean_depth <span class="ot">&lt;-</span> <span class="fu">crop</span>(ocean_depth, sst_mean_celcius)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Use bilinear method to resample ocean_depth and match sst_mean_celcius resolution</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>ocean_depth_resampled <span class="ot">&lt;-</span> <span class="fu">resample</span>(ocean_depth, sst_mean_celcius, <span class="at">method =</span> <span class="st">'bilinear'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="the-map_suitable_areas-function" class="level3">
 <h3 class="anchored" data-anchor-id="the-map_suitable_areas-function">The <code>map_suitable_areas()</code> Function</h3>
+<p>The <code>map_suitable_areas()</code> function is created to visualize suitability of U.S. west coast Exclusive Economic Zones for marine aquaculture based on optimal sea surface temperature and depth value ranges for any species of interest. The function performs the following data processing steps:</p>
+<ol type="1">
+<li><p>Classify areas where sea surface temperature and ocean depth are suitable for the species of interest using reclassification matrices</p></li>
+<li><p>Use map algebra to create a new raster where cells identify suitable areas for the species of interest based on surface temperature and depth values</p></li>
+<li><p>Rasterize Exclusive Economic Zone data and assign cell values to represent the region ID for each U.S. west coast zone</p></li>
+<li><p>Calculate area (in square kilometers) of cells identifying suitable surface temperature <em>and</em> depth values, mask raster cells based on suitability for the species of interest, then sum the suitable area by EEZ region</p></li>
+<li><p>Join raster of summed suitable area by Exclusive Economic Zone region to EEZ vector data</p></li>
+<li><p>Map Exclusive Economic Zone aquaculture suitability for the species of interest</p></li>
+</ol>
 <div class="cell">
 <details class="code-fold">
 <summary>Create map_suitable_areas() Function</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>map_suitable_areas <span class="ot">&lt;-</span> <span class="cf">function</span>(temp_min, temp_max, depth_min, depth_max, species){</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for sea surface temperature</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  sst_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, temp_min, <span class="dv">0</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                temp_min, temp_max, <span class="dv">1</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                temp_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for ocean depth</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  depth_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, depth_min, <span class="dv">0</span>,</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>                depth_min, depth_max, <span class="dv">1</span>,</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                depth_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where sea surface temperature is suitable for species</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  sst_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(sst_mean_celcius, <span class="at">rcl =</span> sst_rcl)</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where depth is suitable for species</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  depth_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_depth_resampled, <span class="at">rcl =</span> depth_rcl)</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Stack rasters</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_suitable, depth_suitable) </span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Create new raster where sea surface temperature and depth are suitable for species</span></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">lapp</span>(suitable_sites, <span class="at">fun =</span> <span class="cf">function</span>(s, d) (s<span class="sc">*</span>d))</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Rasterize Exclusive Economic Zone data and set region ID as cell values</span></span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, suitable_sites, <span class="at">field =</span> <span class="st">"rgn_id"</span>)</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Calculate area of suitable sites for aquaculture in square kilometers</span></span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_sites, <span class="at">unit =</span> <span class="st">'km'</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Mask cells in suitable_sites_area based on suitable_sites, change value of masked cells to 0</span></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">mask</span>(suitable_sites_area, suitable_sites, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Sum area of suitable sites by eez region </span></span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_sites_area, eez_raster, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Join suitable_area_by_ez with original eez data</span></span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">tibble</span>(suitable_area_by_eez)</span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(suitable_area_by_eez, eez, <span class="at">by =</span> <span class="st">'rgn_id'</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">suitable_area_km =</span> area) <span class="sc">|&gt;</span> <span class="co"># Assign area column values to suitable_area_km</span></span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(area, rgn_key, area_m2, area_km2)) <span class="sc">|&gt;</span> <span class="co"># Remove unwanted columns</span></span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>() <span class="co"># Convert to simple feature to recognize geometries</span></span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>  suitable_area_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="st">"OpenTopoMap"</span>) <span class="sc">+</span></span>
-<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(suitable_area_by_eez) <span class="sc">+</span></span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Map exclusive economic zones by suitable area                     </span></span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'suitable_area_km'</span>, <span class="at">lwd =</span> <span class="fl">0.5</span>, <span class="at">fill_alpha =</span> <span class="fl">0.8</span>,</span>
-<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(</span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>                  <span class="at">values =</span> <span class="fu">c</span>(<span class="st">'#edf8fb'</span>, <span class="st">'#b2e2e2'</span>, <span class="st">'#66c2a4'</span>, <span class="st">'#2ca25f'</span>, <span class="st">'#006d2c'</span>)),</span>
-<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Suitable Area,</span><span class="sc">\n</span><span class="st">Square km"</span>,</span>
-<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">title.size =</span> <span class="fl">0.7</span>,</span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'right'</span>))) <span class="sc">+</span></span>
-<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>), <span class="co"># Add compass</span></span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>                <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>)) <span class="sc">+</span> <span class="co"># Add scalebar</span></span>
-<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="at">text =</span> <span class="fu">paste</span>(<span class="st">'Area of West Coast Exclusive Economic Zones</span><span class="sc">\n</span><span class="st">Suitable for'</span>, species, <span class="st">'Aquaculture'</span>),</span>
-<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>              <span class="at">size =</span> <span class="dv">1</span>,</span>
-<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>              <span class="at">fontface =</span> <span class="st">'bold'</span>,</span>
-<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>              <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'center'</span>, <span class="st">'top'</span>))</span>
-<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>  suitable_area_map</span>
-<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>map_suitable_areas <span class="ot">&lt;-</span> <span class="cf">function</span>(temp_min, temp_max, depth_min, depth_max, species){</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for sea surface temperature</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  sst_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, temp_min, <span class="dv">0</span>,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>                temp_min, temp_max, <span class="dv">1</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                temp_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for ocean depth</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  depth_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, depth_min, <span class="dv">0</span>,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>                depth_min, depth_max, <span class="dv">1</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>                depth_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where sea surface temperature is suitable for species</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  sst_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(sst_mean_celcius, <span class="at">rcl =</span> sst_rcl)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where depth is suitable for species</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  depth_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_depth_resampled, <span class="at">rcl =</span> depth_rcl)</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Stack rasters</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_suitable, depth_suitable) </span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Create new raster where sea surface temperature and depth are suitable for species</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">lapp</span>(suitable_sites, <span class="at">fun =</span> <span class="cf">function</span>(s, d) (s<span class="sc">*</span>d))</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Rasterize Exclusive Economic Zone data and set region ID as cell values</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>  eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, suitable_sites, <span class="at">field =</span> <span class="st">"rgn_id"</span>)</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Calculate area of suitable sites for aquaculture in square kilometers</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_sites, <span class="at">unit =</span> <span class="st">'km'</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Mask cells in suitable_sites_area based on suitable_sites, change value of masked cells to 0</span></span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">mask</span>(suitable_sites_area, suitable_sites, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Sum area of suitable sites by eez region </span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_sites_area, eez_raster, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Join suitable_area_by_ez with original eez data</span></span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">tibble</span>(suitable_area_by_eez)</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(suitable_area_by_eez, eez, <span class="at">by =</span> <span class="st">'rgn_id'</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">suitable_area_km =</span> area) <span class="sc">|&gt;</span> <span class="co"># Assign area column values to suitable_area_km</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(area, rgn_key, area_m2, area_km2)) <span class="sc">|&gt;</span> <span class="co"># Remove unwanted columns</span></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_as_sf</span>() <span class="co"># Convert to simple feature to recognize geometries</span></span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>  suitable_area_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="st">"OpenTopoMap"</span>) <span class="sc">+</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_shape</span>(suitable_area_by_eez) <span class="sc">+</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Map exclusive economic zones by suitable area                     </span></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'suitable_area_km'</span>, <span class="at">lwd =</span> <span class="fl">0.5</span>, <span class="at">fill_alpha =</span> <span class="fl">0.8</span>,</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>                  <span class="at">values =</span> <span class="fu">c</span>(<span class="st">'#edf8fb'</span>, <span class="st">'#b2e2e2'</span>, <span class="st">'#66c2a4'</span>, <span class="st">'#2ca25f'</span>, <span class="st">'#006d2c'</span>)),</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Suitable Area,</span><span class="sc">\n</span><span class="st">Square km"</span>,</span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">title.size =</span> <span class="fl">0.7</span>,</span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'right'</span>))) <span class="sc">+</span></span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>), <span class="co"># Add compass</span></span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>                <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">'left'</span>, <span class="st">'bottom'</span>)) <span class="sc">+</span> <span class="co"># Add scalebar</span></span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_title</span>(<span class="at">text =</span> <span class="fu">paste</span>(<span class="st">'Area of West Coast Exclusive Economic Zones</span><span class="sc">\n</span><span class="st">Suitable for'</span>, species, <span class="st">'Aquaculture'</span>),</span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>              <span class="at">size =</span> <span class="dv">1</span>,</span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>              <span class="at">fontface =</span> <span class="st">'bold'</span>,</span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>              <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">'center'</span>, <span class="st">'top'</span>))</span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>  suitable_area_map</span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The <code>map_suitable_areas()</code> function uses the processed sea surface temperature raster, ocean depth raster, and EEZ vector data to generate maps displaying the amount of west coast EEZ area suitable for aquaculture. Visualizations for <em>any</em> aquaculture species of interest can be generated using the following arguments as inputs:</p>
+<p><strong>How to Use the <code>map_suitable_areas()</code> Function</strong></p>
+<p>Visualizations for <em>any</em> aquaculture species of interest can be generated using the following arguments as inputs in the <code>map_suitable_areas()</code> function:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -450,13 +511,13 @@ div.csl-indent {
 </tr>
 <tr class="odd">
 <td><code>depth_min</code></td>
-<td>Minimum suitable ocean depth</td>
-<td>Meters</td>
+<td>Lowest suitable depth value</td>
+<td>Meters (negative when below sea level)</td>
 </tr>
 <tr class="even">
-<td><code>depth_min</code></td>
-<td>Maximum suitable ocean depth</td>
-<td>Meters</td>
+<td><code>depth_max</code></td>
+<td>Highest suitable depth value</td>
+<td>Meters (negative when below sea level)</td>
 </tr>
 <tr class="odd">
 <td><code>species</code></td>
@@ -466,12 +527,1164 @@ div.csl-indent {
 </tbody>
 </table>
 </section>
+<section id="the-suitable_summary-function" class="level3">
+<h3 class="anchored" data-anchor-id="the-suitable_summary-function">The <code>suitable_summary()</code> Function</h3>
+<p>The <code>suitable_summary ()</code> function is created to generate a summary table organizing U.S. west coast Exclusive Economic Zones by their suitable area for marine aquaculture for any species of interest. It performs the same data processing steps and takes the same arguments as the <code>map_suitable_areas()</code> function.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Create suitable_summary() Function</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>suitable_summary <span class="ot">&lt;-</span> <span class="cf">function</span>(temp_min, temp_max, depth_min, depth_max, species){</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for sea surface temperature</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  sst_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, temp_min, <span class="dv">0</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>                temp_min, temp_max, <span class="dv">1</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>                temp_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Define reclassification matrix for ocean depth</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  depth_rcl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, depth_min, <span class="dv">0</span>,</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>                depth_min, depth_max, <span class="dv">1</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>                depth_max, <span class="cn">Inf</span>, <span class="dv">0</span>),</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>                <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where sea surface temperature is suitable for species</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  sst_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(sst_mean_celcius, <span class="at">rcl =</span> sst_rcl)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Classify areas where depth is suitable for species</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>  depth_suitable <span class="ot">&lt;-</span> <span class="fu">classify</span>(ocean_depth_resampled, <span class="at">rcl =</span> depth_rcl)</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Stack rasters</span></span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">c</span>(sst_suitable, depth_suitable) </span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Create new raster where sea surface temperature and depth are suitable for species</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>  suitable_sites <span class="ot">&lt;-</span> <span class="fu">lapp</span>(suitable_sites, <span class="at">fun =</span> <span class="cf">function</span>(s, d) (s<span class="sc">*</span>d))</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Rasterize Exclusive Economic Zone data and set region ID as cell values</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>  eez_raster <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, suitable_sites, <span class="at">field =</span> <span class="st">"rgn_id"</span>)</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Calculate area of suitable sites for aquaculture in square kilometers</span></span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(suitable_sites, <span class="at">unit =</span> <span class="st">'km'</span>, <span class="at">mask =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Mask cells in suitable_sites_area based on suitable_sites, change value of masked cells to 0</span></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a>  suitable_sites_area <span class="ot">&lt;-</span> <span class="fu">mask</span>(suitable_sites_area, suitable_sites, <span class="at">maskvalues =</span> <span class="dv">0</span>)</span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Sum area of suitable sites by eez region </span></span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">zonal</span>(suitable_sites_area, eez_raster, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Join suitable_area_by_ez with original eez data</span></span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>  suitable_area_by_eez <span class="ot">&lt;-</span> <span class="fu">tibble</span>(suitable_area_by_eez)</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>  suitability_ranking <span class="ot">&lt;-</span> <span class="fu">inner_join</span>(suitable_area_by_eez, eez, <span class="at">by =</span> <span class="st">'rgn_id'</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">EEZ Region</span><span class="st">`</span> <span class="ot">=</span> rgn) <span class="sc">|&gt;</span> <span class="co"># Rename rgn to EEZ Region</span></span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="st">`</span><span class="at">Suitable Area, km</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(area)) <span class="sc">|&gt;</span> <span class="co"># Assign area column values to Suitable Area, km column</span></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span><span class="fu">c</span>(area, rgn_key, area_m2, area_km2, geometry, rgn_id, rgn)) <span class="sc">|&gt;</span> <span class="co"># Remove unwanted columns</span></span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Suitable Area, km</span><span class="st">`</span>)) <span class="sc">|&gt;</span> <span class="co"># Sort dataframe by suitable area values</span></span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">'West Coast Exclusive Economic Zones'</span>,</span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">'Sorted by Suitable Area for'</span>, species, <span class="st">'Aquaculture'</span>)</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>  suitability_ranking</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
 </section>
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>To use the <code>map_suitable_areas()</code> and <code>suitable_summmary()</code> functions, let’s define the arguments for the two marine bivalves of interest based on their optimal growth conditions.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>species</code></th>
+<th><code>temp_min</code></th>
+<th><code>temp_max</code></th>
+<th><code>depth_min</code></th>
+<th><code>depth_max</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Oyster</td>
+<td>11</td>
+<td>30</td>
+<td>-70</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Yesso Scallop</td>
+<td>7</td>
+<td>17</td>
+<td>-100</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<details class="code-fold">
+<summary>Define Suitable Conditions</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define oyster suitable growing conditions values</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>oyster_name <span class="ot">&lt;-</span> <span class="st">"Oyster"</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>oyster_temp_min <span class="ot">&lt;-</span> <span class="dv">11</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>oyster_temp_max <span class="ot">&lt;-</span> <span class="dv">30</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>oyster_depth_min <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">70</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>oyster_depth_max <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Define Yesso scallop suitable growing conditions values</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>scallop_name <span class="ot">&lt;-</span> <span class="st">"Yesso Scallop"</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>scallop_temp_min <span class="ot">&lt;-</span> <span class="dv">7</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>scallop_temp_max <span class="ot">&lt;-</span> <span class="dv">17</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>scallop_depth_min <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">100</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>scallop_depth_max <span class="ot">&lt;-</span> <span class="dv">0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="oysters" class="level3">
+<h3 class="anchored" data-anchor-id="oysters">Oysters</h3>
+<p>Let’s visualize suitable locations for oyster aquaculture and create a summary table.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Map Areas Suitable for Oyster Aquaculture</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">map_suitable_areas</span>(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Summarize Areas Suitable for Oyster Aquaculture</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suitable_summary</span>(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="gsoqqibxop" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gsoqqibxop table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#gsoqqibxop thead, #gsoqqibxop tbody, #gsoqqibxop tfoot, #gsoqqibxop tr, #gsoqqibxop td, #gsoqqibxop th {
+  border-style: none;
+}
+
+#gsoqqibxop p {
+  margin: 0;
+  padding: 0;
+}
+
+#gsoqqibxop .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#gsoqqibxop .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#gsoqqibxop .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#gsoqqibxop .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#gsoqqibxop .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#gsoqqibxop .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#gsoqqibxop .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#gsoqqibxop .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#gsoqqibxop .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#gsoqqibxop .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#gsoqqibxop .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#gsoqqibxop .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#gsoqqibxop .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#gsoqqibxop .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#gsoqqibxop .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gsoqqibxop .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#gsoqqibxop .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#gsoqqibxop .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#gsoqqibxop .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gsoqqibxop .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#gsoqqibxop .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gsoqqibxop .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#gsoqqibxop .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gsoqqibxop .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#gsoqqibxop .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gsoqqibxop .gt_left {
+  text-align: left;
+}
+
+#gsoqqibxop .gt_center {
+  text-align: center;
+}
+
+#gsoqqibxop .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#gsoqqibxop .gt_font_normal {
+  font-weight: normal;
+}
+
+#gsoqqibxop .gt_font_bold {
+  font-weight: bold;
+}
+
+#gsoqqibxop .gt_font_italic {
+  font-style: italic;
+}
+
+#gsoqqibxop .gt_super {
+  font-size: 65%;
+}
+
+#gsoqqibxop .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#gsoqqibxop .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#gsoqqibxop .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#gsoqqibxop .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#gsoqqibxop .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#gsoqqibxop .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#gsoqqibxop .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#gsoqqibxop .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#gsoqqibxop div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="2" class="gt_heading gt_title gt_font_normal">West Coast Exclusive Economic Zones</td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="2" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Sorted by Suitable Area for Oyster Aquaculture</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="EEZ-Region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">EEZ Region</th>
+<th id="Suitable-Area,-km" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Suitable Area, km</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ Region">Central California</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">4374</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="EEZ Region">Southern California</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">3330</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ Region">Washington</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">3092</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="EEZ Region">Oregon</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">1396</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ Region">Northern California</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">324</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>While all west coast Exclusive Economic Zones have areas that are suitable for oyster aquaculture, the regions off the central and southern coast of California contain the greatest amount of suitable area. 4,374 square kilometers were identified in the Central California Exclusive Economic Zone and 3,330 square kilometers were identified in the Southern California Exclusive Economic Zone. Northern California has very little suitable area at only 324 square kilometers.</p>
+</section>
+<section id="yesso-scallop" class="level3">
+<h3 class="anchored" data-anchor-id="yesso-scallop">Yesso scallop</h3>
+<p>Let’s visualize suitable locations for Yesso scallop aquaculture and create a summary table.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Map Areas Suitable for Oyster Aquaculture</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">map_suitable_areas</span>(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Summarize Areas Suitable for Oyster Aquaculture</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suitable_summary</span>(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="updtdtsvhf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#updtdtsvhf table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#updtdtsvhf thead, #updtdtsvhf tbody, #updtdtsvhf tfoot, #updtdtsvhf tr, #updtdtsvhf td, #updtdtsvhf th {
+  border-style: none;
+}
+
+#updtdtsvhf p {
+  margin: 0;
+  padding: 0;
+}
+
+#updtdtsvhf .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#updtdtsvhf .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#updtdtsvhf .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#updtdtsvhf .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#updtdtsvhf .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#updtdtsvhf .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#updtdtsvhf .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#updtdtsvhf .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#updtdtsvhf .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#updtdtsvhf .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#updtdtsvhf .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#updtdtsvhf .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#updtdtsvhf .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#updtdtsvhf .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#updtdtsvhf .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#updtdtsvhf .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#updtdtsvhf .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#updtdtsvhf .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#updtdtsvhf .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#updtdtsvhf .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#updtdtsvhf .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#updtdtsvhf .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#updtdtsvhf .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#updtdtsvhf .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#updtdtsvhf .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#updtdtsvhf .gt_left {
+  text-align: left;
+}
+
+#updtdtsvhf .gt_center {
+  text-align: center;
+}
+
+#updtdtsvhf .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#updtdtsvhf .gt_font_normal {
+  font-weight: normal;
+}
+
+#updtdtsvhf .gt_font_bold {
+  font-weight: bold;
+}
+
+#updtdtsvhf .gt_font_italic {
+  font-style: italic;
+}
+
+#updtdtsvhf .gt_super {
+  font-size: 65%;
+}
+
+#updtdtsvhf .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#updtdtsvhf .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#updtdtsvhf .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#updtdtsvhf .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#updtdtsvhf .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#updtdtsvhf .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#updtdtsvhf .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#updtdtsvhf .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#updtdtsvhf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="2" class="gt_heading gt_title gt_font_normal">West Coast Exclusive Economic Zones</td>
+</tr>
+<tr class="gt_heading even">
+<td colspan="2" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Sorted by Suitable Area for Yesso Scallop Aquaculture</td>
+</tr>
+<tr class="gt_col_headings header">
+<th id="EEZ-Region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">EEZ Region</th>
+<th id="Suitable-Area,-km" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" scope="col">Suitable Area, km</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ Region">Washington</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">10176</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="EEZ Region">Oregon</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">7839</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ Region">Central California</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">7019</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="EEZ Region">Northern California</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">4672</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="EEZ Region">Southern California</td>
+<td class="gt_row gt_right" headers="Suitable Area, km">4432</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Each of the west coast Exclusive Economic Zones contain at least 4,000 square kilometers of area suitable for Yesso scallop aquaculture. The Washington Exclusive Economic Zone ranked the highest, with a total of 10,176 square kilometers of suitable area identified.</p>
+</section>
 </section>
 <section id="discussion" class="level2">
 <h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>The <code>map_suitable_areas()</code> and <code>suitable_summary()</code> functions created through this analytical workflow quickly evaluate U.S. west coast Exclusive Economic Zones for their marine aquaculture habitat suitability using simple temperature and depth inputs.</p>
+<p>Both oysters and Yesso scallop showed promise as candidates for U.S. west coast aquaculture:</p>
+<ul>
+<li><p><strong>Oysters:</strong> Approximately 12,500 square kilometers of suitable habitat was identified across the EEZ regions, with central California demonstrating the most aquaculture potential.</p></li>
+<li><p><strong>Yesso scallop:</strong> Approximately 34,000 square kilometers of suitable habitat was identified across the EEZ regions. The Washington region contained the most suitable area at just over 10,000 square kilometers.</p></li>
+</ul>
+<p>While this analysis focused on bivalves due to their sustainable aquaculture potential and important roles in coastal ecosystems <span class="citation" data-cites="sustainabile-aquaculture">(<a href="#ref-sustainabile-aquaculture" role="doc-biblioref">NOAA Fisheries 2020</a>)</span>, the functions were designed to provide U.S. west coast marine aquaculture habitat suitability results for any species of interest.</p>
+<section id="limitations" class="level3">
+<h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
+<p>Although these results make a strong case for further exploration of U.S. west coast Exclusive Economic Zone aquaculture potential, they should not be viewed as a complete method for evaluating habitat suitability. Ocean temperature and depth represent only a portion of each species’ survival requirements and do not fully describe habitat.</p>
+<p>The data sources themselves also introduce potential limitations: sea surface temperature data values were averaged over a five year range (2008 to 2012) and depth resolution was limited to the resolution of the sea surface temperature data. Seasonal shifts in temperature and finer resolution depth variation may impact habiatat suitability and were not captured in this analysis.</p>
+</section>
 </section>
 <section id="acknowledgements" class="level2">
 <h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
