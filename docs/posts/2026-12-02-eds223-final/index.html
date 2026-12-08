@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -99,10 +99,10 @@ div.csl-indent {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-bdb63c16cb3abaeb7623d67aed146650.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ecc165d763dedf8fba29992e9aa057ea.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -277,12 +277,13 @@ div.csl-indent {
 <section id="research-question" class="level3">
 <h3 class="anchored" data-anchor-id="research-question">Research Question</h3>
 <p><strong>Which United States west coast Exclusive Economic Zones are most suitable for oyster and Yesso scallop aquaculture?</strong></p>
+<p>The U.S. west coast Exclusive Economic Zones (EEZ) are federal marine areas that extend approximately 200 nautical miles from the territorial sea baseline, where the U.S. holds sovereign rights to use and manage oceanic natural resources <span class="citation" data-cites="EEZ-info">(<a href="#ref-EEZ-info" role="doc-biblioref">National Oceanic and Atmospheric Administration 2026</a>)</span>.</p>
 <p>This analysis uses geospatial data to investigate which Exclusive Economic Zones on the west coast of the United States have the most suitable sea surface temperatures and depth values for developing marine aquaculture for two types of marine bivalves: oysters and Yesso scallop (<em>Mizuhopecten yessoensis</em>).</p>
 </section>
 </section>
 <section id="data-sources" class="level2">
 <h2 class="anchored" data-anchor-id="data-sources">Data Sources</h2>
-<p><strong>United States West Coast Exclusive Economic Zones:</strong> The U.S. west coast Exclusive Economic Zones (EEZ) are federal marine areas that extend approximately 200 nautical miles from the territorial sea baseline, where the U.S. holds sovereign rights to use and manage oceanic natural resources <span class="citation" data-cites="EEZ-info">(<a href="#ref-EEZ-info" role="doc-biblioref">National Oceanic and Atmospheric Administration 2026</a>)</span>. This analysis uses EEZ shapefiles sourced from <a href="https://www.marineregions.org/eez.php">Marineregions.org</a> to visualize U.S. west coast EEZ boundaries <span class="citation" data-cites="EEZ-boundaries">(<a href="#ref-EEZ-boundaries" role="doc-biblioref">Marineregions.org, n.d.</a>)</span>.</p>
+<p><strong>United States West Coast Exclusive Economic Zones:</strong> This analysis uses EEZ shapefiles sourced from <a href="https://www.marineregions.org/eez.php">Marineregions.org</a> to visualize U.S. west coast EEZ boundaries <span class="citation" data-cites="EEZ-boundaries">(<a href="#ref-EEZ-boundaries" role="doc-biblioref">Marineregions.org, n.d.</a>)</span>.</p>
 <p><strong>Sea Surface Temperature:</strong> Averaged annual sea surface temperature raster data from 2008 to 2012 for the U.S. west coast region will be used to characterize sea surface temperature within EEZ areas. The data was sourced from NOAA’s Daily Global 5km Satellite Sea Surface Temperature Anomaly Version 3.1 <span class="citation" data-cites="SST">(<a href="#ref-SST" role="doc-biblioref">NOAA Coral Reef Watch 2018</a>)</span>.</p>
 <p><strong>Ocean Depth (Bathymetry):</strong> This analysis uses ocean depth data from the General Bathymetric Chart of the Oceans to characterize the depth of the ocean within EEZ areas <span class="citation" data-cites="depth">(<a href="#ref-depth" role="doc-biblioref">GEBCO Bathymetric Compilation Group 2022 2022</a>)</span>.</p>
 <p><strong>Suitable Growing Conditions:</strong> Sea surface temperature and depth ranges suitable for optimal growth for two types of bivalves were used in this analyis.</p>
@@ -466,7 +467,7 @@ div.csl-indent {
 <span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_options</span>(<span class="at">component.autoscale =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
 <span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Map exclusive economic zones by suitable area                     </span></span>
 <span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tm_polygons</span>(<span class="at">fill =</span> <span class="st">'suitable_area_km'</span>, <span class="at">lwd =</span> <span class="fl">0.5</span>, <span class="at">fill_alpha =</span> <span class="fl">0.8</span>,</span>
-<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_categorical</span>(</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(</span>
 <span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>                  <span class="at">values =</span> <span class="fu">c</span>(<span class="st">'#edf8fb'</span>, <span class="st">'#b2e2e2'</span>, <span class="st">'#66c2a4'</span>, <span class="st">'#2ca25f'</span>, <span class="st">'#006d2c'</span>)),</span>
 <span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>              <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title =</span> <span class="st">"Suitable Area,</span><span class="sc">\n</span><span class="st">Square km"</span>,</span>
 <span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">title.size =</span> <span class="fl">0.7</span>,</span>
@@ -583,11 +584,14 @@ div.csl-indent {
 <span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(</span>
 <span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">'West Coast Exclusive Economic Zones'</span>,</span>
-<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">'Sorted by Suitable Area for'</span>, species, <span class="st">'Aquaculture'</span>)</span>
-<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>  suitability_ranking</span>
-<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="fu">paste</span>(<span class="st">'Suitable Area for'</span>, species, <span class="st">'Aquaculture'</span>)</span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">fmt_integer</span>(</span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">columns =</span> <span class="fu">where</span>(is.numeric)</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>  suitability_ranking</span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -646,10 +650,7 @@ div.csl-indent {
 <h3 class="anchored" data-anchor-id="oysters">Oysters</h3>
 <p>Let’s visualize suitable locations for oyster aquaculture and create a summary table.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Map Areas Suitable for Oyster Aquaculture</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">map_suitable_areas</span>(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -664,23 +665,23 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suitable_summary</span>(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="gsoqqibxop" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gsoqqibxop table {
+<div id="pdqkdggiwx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#pdqkdggiwx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gsoqqibxop thead, #gsoqqibxop tbody, #gsoqqibxop tfoot, #gsoqqibxop tr, #gsoqqibxop td, #gsoqqibxop th {
+#pdqkdggiwx thead, #pdqkdggiwx tbody, #pdqkdggiwx tfoot, #pdqkdggiwx tr, #pdqkdggiwx td, #pdqkdggiwx th {
   border-style: none;
 }
 
-#gsoqqibxop p {
+#pdqkdggiwx p {
   margin: 0;
   padding: 0;
 }
 
-#gsoqqibxop .gt_table {
+#pdqkdggiwx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -706,12 +707,12 @@ div.csl-indent {
   border-left-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_caption {
+#pdqkdggiwx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gsoqqibxop .gt_title {
+#pdqkdggiwx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -723,7 +724,7 @@ div.csl-indent {
   border-bottom-width: 0;
 }
 
-#gsoqqibxop .gt_subtitle {
+#pdqkdggiwx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -735,7 +736,7 @@ div.csl-indent {
   border-top-width: 0;
 }
 
-#gsoqqibxop .gt_heading {
+#pdqkdggiwx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -747,13 +748,13 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_bottom_border {
+#pdqkdggiwx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_col_headings {
+#pdqkdggiwx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -768,7 +769,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_col_heading {
+#pdqkdggiwx .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -788,7 +789,7 @@ div.csl-indent {
   overflow-x: hidden;
 }
 
-#gsoqqibxop .gt_column_spanner_outer {
+#pdqkdggiwx .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -800,15 +801,15 @@ div.csl-indent {
   padding-right: 4px;
 }
 
-#gsoqqibxop .gt_column_spanner_outer:first-child {
+#pdqkdggiwx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gsoqqibxop .gt_column_spanner_outer:last-child {
+#pdqkdggiwx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gsoqqibxop .gt_column_spanner {
+#pdqkdggiwx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -820,11 +821,11 @@ div.csl-indent {
   width: 100%;
 }
 
-#gsoqqibxop .gt_spanner_row {
+#pdqkdggiwx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gsoqqibxop .gt_group_heading {
+#pdqkdggiwx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -850,7 +851,7 @@ div.csl-indent {
   text-align: left;
 }
 
-#gsoqqibxop .gt_empty_group_heading {
+#pdqkdggiwx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -865,15 +866,15 @@ div.csl-indent {
   vertical-align: middle;
 }
 
-#gsoqqibxop .gt_from_md > :first-child {
+#pdqkdggiwx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gsoqqibxop .gt_from_md > :last-child {
+#pdqkdggiwx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gsoqqibxop .gt_row {
+#pdqkdggiwx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -892,7 +893,7 @@ div.csl-indent {
   overflow-x: hidden;
 }
 
-#gsoqqibxop .gt_stub {
+#pdqkdggiwx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -905,7 +906,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#gsoqqibxop .gt_stub_row_group {
+#pdqkdggiwx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -919,15 +920,15 @@ div.csl-indent {
   vertical-align: top;
 }
 
-#gsoqqibxop .gt_row_group_first td {
+#pdqkdggiwx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gsoqqibxop .gt_row_group_first th {
+#pdqkdggiwx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gsoqqibxop .gt_summary_row {
+#pdqkdggiwx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -937,16 +938,16 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#gsoqqibxop .gt_first_summary_row {
+#pdqkdggiwx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_first_summary_row.thick {
+#pdqkdggiwx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gsoqqibxop .gt_last_summary_row {
+#pdqkdggiwx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -956,7 +957,7 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_grand_summary_row {
+#pdqkdggiwx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -966,7 +967,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#gsoqqibxop .gt_first_grand_summary_row {
+#pdqkdggiwx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -976,7 +977,7 @@ div.csl-indent {
   border-top-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_last_grand_summary_row_top {
+#pdqkdggiwx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -986,11 +987,11 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_striped {
+#pdqkdggiwx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gsoqqibxop .gt_table_body {
+#pdqkdggiwx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -999,7 +1000,7 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_footnotes {
+#pdqkdggiwx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1013,7 +1014,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_footnote {
+#pdqkdggiwx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1022,7 +1023,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#gsoqqibxop .gt_sourcenotes {
+#pdqkdggiwx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1036,7 +1037,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#gsoqqibxop .gt_sourcenote {
+#pdqkdggiwx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1044,72 +1045,72 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#gsoqqibxop .gt_left {
+#pdqkdggiwx .gt_left {
   text-align: left;
 }
 
-#gsoqqibxop .gt_center {
+#pdqkdggiwx .gt_center {
   text-align: center;
 }
 
-#gsoqqibxop .gt_right {
+#pdqkdggiwx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gsoqqibxop .gt_font_normal {
+#pdqkdggiwx .gt_font_normal {
   font-weight: normal;
 }
 
-#gsoqqibxop .gt_font_bold {
+#pdqkdggiwx .gt_font_bold {
   font-weight: bold;
 }
 
-#gsoqqibxop .gt_font_italic {
+#pdqkdggiwx .gt_font_italic {
   font-style: italic;
 }
 
-#gsoqqibxop .gt_super {
+#pdqkdggiwx .gt_super {
   font-size: 65%;
 }
 
-#gsoqqibxop .gt_footnote_marks {
+#pdqkdggiwx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gsoqqibxop .gt_asterisk {
+#pdqkdggiwx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gsoqqibxop .gt_indent_1 {
+#pdqkdggiwx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gsoqqibxop .gt_indent_2 {
+#pdqkdggiwx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gsoqqibxop .gt_indent_3 {
+#pdqkdggiwx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gsoqqibxop .gt_indent_4 {
+#pdqkdggiwx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gsoqqibxop .gt_indent_5 {
+#pdqkdggiwx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gsoqqibxop .katex-display {
+#pdqkdggiwx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gsoqqibxop div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#pdqkdggiwx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1120,7 +1121,7 @@ div.csl-indent {
 <td colspan="2" class="gt_heading gt_title gt_font_normal">West Coast Exclusive Economic Zones</td>
 </tr>
 <tr class="gt_heading even">
-<td colspan="2" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Sorted by Suitable Area for Oyster Aquaculture</td>
+<td colspan="2" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Suitable Area for Oyster Aquaculture</td>
 </tr>
 <tr class="gt_col_headings header">
 <th id="EEZ-Region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">EEZ Region</th>
@@ -1129,24 +1130,24 @@ div.csl-indent {
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="EEZ Region">Central California</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">4374</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Central California</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">4,374</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="EEZ Region">Southern California</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">3330</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Southern California</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">3,330</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="EEZ Region">Washington</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">3092</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Washington</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">3,092</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="EEZ Region">Oregon</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">1396</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Oregon</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">1,396</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="EEZ Region">Northern California</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">324</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Northern California</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">324</td>
 </tr>
 </tbody>
 </table>
@@ -1160,10 +1161,7 @@ div.csl-indent {
 <h3 class="anchored" data-anchor-id="yesso-scallop">Yesso scallop</h3>
 <p>Let’s visualize suitable locations for Yesso scallop aquaculture and create a summary table.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>Map Areas Suitable for Oyster Aquaculture</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">map_suitable_areas</span>(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -1178,23 +1176,23 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">suitable_summary</span>(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="updtdtsvhf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#updtdtsvhf table {
+<div id="ppuhfevpya" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ppuhfevpya table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#updtdtsvhf thead, #updtdtsvhf tbody, #updtdtsvhf tfoot, #updtdtsvhf tr, #updtdtsvhf td, #updtdtsvhf th {
+#ppuhfevpya thead, #ppuhfevpya tbody, #ppuhfevpya tfoot, #ppuhfevpya tr, #ppuhfevpya td, #ppuhfevpya th {
   border-style: none;
 }
 
-#updtdtsvhf p {
+#ppuhfevpya p {
   margin: 0;
   padding: 0;
 }
 
-#updtdtsvhf .gt_table {
+#ppuhfevpya .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1220,12 +1218,12 @@ div.csl-indent {
   border-left-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_caption {
+#ppuhfevpya .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#updtdtsvhf .gt_title {
+#ppuhfevpya .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1237,7 +1235,7 @@ div.csl-indent {
   border-bottom-width: 0;
 }
 
-#updtdtsvhf .gt_subtitle {
+#ppuhfevpya .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1249,7 +1247,7 @@ div.csl-indent {
   border-top-width: 0;
 }
 
-#updtdtsvhf .gt_heading {
+#ppuhfevpya .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1261,13 +1259,13 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_bottom_border {
+#ppuhfevpya .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_col_headings {
+#ppuhfevpya .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1282,7 +1280,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_col_heading {
+#ppuhfevpya .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1302,7 +1300,7 @@ div.csl-indent {
   overflow-x: hidden;
 }
 
-#updtdtsvhf .gt_column_spanner_outer {
+#ppuhfevpya .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1314,15 +1312,15 @@ div.csl-indent {
   padding-right: 4px;
 }
 
-#updtdtsvhf .gt_column_spanner_outer:first-child {
+#ppuhfevpya .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#updtdtsvhf .gt_column_spanner_outer:last-child {
+#ppuhfevpya .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#updtdtsvhf .gt_column_spanner {
+#ppuhfevpya .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1334,11 +1332,11 @@ div.csl-indent {
   width: 100%;
 }
 
-#updtdtsvhf .gt_spanner_row {
+#ppuhfevpya .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#updtdtsvhf .gt_group_heading {
+#ppuhfevpya .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1364,7 +1362,7 @@ div.csl-indent {
   text-align: left;
 }
 
-#updtdtsvhf .gt_empty_group_heading {
+#ppuhfevpya .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1379,15 +1377,15 @@ div.csl-indent {
   vertical-align: middle;
 }
 
-#updtdtsvhf .gt_from_md > :first-child {
+#ppuhfevpya .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#updtdtsvhf .gt_from_md > :last-child {
+#ppuhfevpya .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#updtdtsvhf .gt_row {
+#ppuhfevpya .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1406,7 +1404,7 @@ div.csl-indent {
   overflow-x: hidden;
 }
 
-#updtdtsvhf .gt_stub {
+#ppuhfevpya .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1419,7 +1417,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#updtdtsvhf .gt_stub_row_group {
+#ppuhfevpya .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1433,15 +1431,15 @@ div.csl-indent {
   vertical-align: top;
 }
 
-#updtdtsvhf .gt_row_group_first td {
+#ppuhfevpya .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#updtdtsvhf .gt_row_group_first th {
+#ppuhfevpya .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#updtdtsvhf .gt_summary_row {
+#ppuhfevpya .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1451,16 +1449,16 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#updtdtsvhf .gt_first_summary_row {
+#ppuhfevpya .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_first_summary_row.thick {
+#ppuhfevpya .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#updtdtsvhf .gt_last_summary_row {
+#ppuhfevpya .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1470,7 +1468,7 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_grand_summary_row {
+#ppuhfevpya .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1480,7 +1478,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#updtdtsvhf .gt_first_grand_summary_row {
+#ppuhfevpya .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1490,7 +1488,7 @@ div.csl-indent {
   border-top-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_last_grand_summary_row_top {
+#ppuhfevpya .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1500,11 +1498,11 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_striped {
+#ppuhfevpya .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#updtdtsvhf .gt_table_body {
+#ppuhfevpya .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1513,7 +1511,7 @@ div.csl-indent {
   border-bottom-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_footnotes {
+#ppuhfevpya .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1527,7 +1525,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_footnote {
+#ppuhfevpya .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1536,7 +1534,7 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#updtdtsvhf .gt_sourcenotes {
+#ppuhfevpya .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1550,7 +1548,7 @@ div.csl-indent {
   border-right-color: #D3D3D3;
 }
 
-#updtdtsvhf .gt_sourcenote {
+#ppuhfevpya .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1558,72 +1556,72 @@ div.csl-indent {
   padding-right: 5px;
 }
 
-#updtdtsvhf .gt_left {
+#ppuhfevpya .gt_left {
   text-align: left;
 }
 
-#updtdtsvhf .gt_center {
+#ppuhfevpya .gt_center {
   text-align: center;
 }
 
-#updtdtsvhf .gt_right {
+#ppuhfevpya .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#updtdtsvhf .gt_font_normal {
+#ppuhfevpya .gt_font_normal {
   font-weight: normal;
 }
 
-#updtdtsvhf .gt_font_bold {
+#ppuhfevpya .gt_font_bold {
   font-weight: bold;
 }
 
-#updtdtsvhf .gt_font_italic {
+#ppuhfevpya .gt_font_italic {
   font-style: italic;
 }
 
-#updtdtsvhf .gt_super {
+#ppuhfevpya .gt_super {
   font-size: 65%;
 }
 
-#updtdtsvhf .gt_footnote_marks {
+#ppuhfevpya .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#updtdtsvhf .gt_asterisk {
+#ppuhfevpya .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#updtdtsvhf .gt_indent_1 {
+#ppuhfevpya .gt_indent_1 {
   text-indent: 5px;
 }
 
-#updtdtsvhf .gt_indent_2 {
+#ppuhfevpya .gt_indent_2 {
   text-indent: 10px;
 }
 
-#updtdtsvhf .gt_indent_3 {
+#ppuhfevpya .gt_indent_3 {
   text-indent: 15px;
 }
 
-#updtdtsvhf .gt_indent_4 {
+#ppuhfevpya .gt_indent_4 {
   text-indent: 20px;
 }
 
-#updtdtsvhf .gt_indent_5 {
+#ppuhfevpya .gt_indent_5 {
   text-indent: 25px;
 }
 
-#updtdtsvhf .katex-display {
+#ppuhfevpya .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#updtdtsvhf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#ppuhfevpya div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1634,7 +1632,7 @@ div.csl-indent {
 <td colspan="2" class="gt_heading gt_title gt_font_normal">West Coast Exclusive Economic Zones</td>
 </tr>
 <tr class="gt_heading even">
-<td colspan="2" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Sorted by Suitable Area for Yesso Scallop Aquaculture</td>
+<td colspan="2" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Suitable Area for Yesso Scallop Aquaculture</td>
 </tr>
 <tr class="gt_col_headings header">
 <th id="EEZ-Region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">EEZ Region</th>
@@ -1643,24 +1641,24 @@ div.csl-indent {
 </thead>
 <tbody class="gt_table_body">
 <tr class="odd">
-<td class="gt_row gt_left" headers="EEZ Region">Washington</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">10176</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Washington</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">10,176</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="EEZ Region">Oregon</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">7839</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Oregon</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">7,839</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="EEZ Region">Central California</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">7019</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Central California</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">7,019</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="EEZ Region">Northern California</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">4672</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Northern California</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">4,672</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="EEZ Region">Southern California</td>
-<td class="gt_row gt_right" headers="Suitable Area, km">4432</td>
+<td class="gt_row gt_left" headers="EEZ-Region">Southern California</td>
+<td class="gt_row gt_right" headers="Suitable-Area,-km">4,432</td>
 </tr>
 </tbody>
 </table>

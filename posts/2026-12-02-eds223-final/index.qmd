@@ -23,11 +23,13 @@ Thoughtfully managed marine aquaculture has the potential to increase food produ
 
 **Which United States west coast Exclusive Economic Zones are most suitable for oyster and Yesso scallop aquaculture?**
 
+The U.S. west coast Exclusive Economic Zones (EEZ) are federal marine areas that extend approximately 200 nautical miles from the territorial sea baseline, where the U.S. holds sovereign rights to use and manage oceanic natural resources [@EEZ-info].
+
 This analysis uses geospatial data to investigate which Exclusive Economic Zones on the west coast of the United States have the most suitable sea surface temperatures and depth values for developing marine aquaculture for two types of marine bivalves: oysters and Yesso scallop (*Mizuhopecten yessoensis*). 
 
 ## Data Sources
 
-**United States West Coast Exclusive Economic Zones:** The U.S. west coast Exclusive Economic Zones (EEZ) are federal marine areas that extend approximately 200 nautical miles from the territorial sea baseline, where the U.S. holds sovereign rights to use and manage oceanic natural resources [@EEZ-info]. This analysis uses EEZ shapefiles sourced from [Marineregions.org](https://www.marineregions.org/eez.php) to visualize U.S. west coast EEZ boundaries [@EEZ-boundaries].
+**United States West Coast Exclusive Economic Zones:** This analysis uses EEZ shapefiles sourced from [Marineregions.org](https://www.marineregions.org/eez.php) to visualize U.S. west coast EEZ boundaries [@EEZ-boundaries].
 
 **Sea Surface Temperature:**  Averaged annual sea surface temperature raster data from 2008 to 2012 for the U.S. west coast region will be used to characterize sea surface temperature within EEZ areas. The data was sourced from NOAA's Daily Global 5km Satellite Sea Surface Temperature Anomaly Version 3.1 [@SST].
 
@@ -210,7 +212,7 @@ map_suitable_areas <- function(temp_min, temp_max, depth_min, depth_max, species
     tm_options(component.autoscale = FALSE) +
     # Map exclusive economic zones by suitable area                     
     tm_polygons(fill = 'suitable_area_km', lwd = 0.5, fill_alpha = 0.8,
-              fill.scale = tm_scale_categorical(
+              fill.scale = tm_scale_continuous(
                   values = c('#edf8fb', '#b2e2e2', '#66c2a4', '#2ca25f', '#006d2c')),
               fill.legend = tm_legend(title = "Suitable Area,\nSquare km",
                                       title.size = 0.7,
@@ -295,7 +297,10 @@ suitable_summary <- function(temp_min, temp_max, depth_min, depth_max, species){
   gt() |>
   tab_header(
     title = 'West Coast Exclusive Economic Zones',
-    subtitle = paste('Sorted by Suitable Area for', species, 'Aquaculture')
+    subtitle = paste('Suitable Area for', species, 'Aquaculture')
+  ) |> 
+    fmt_integer(
+    columns = where(is.numeric)
   )
 
   suitability_ranking
@@ -339,6 +344,7 @@ Let's visualize suitable locations for oyster aquaculture and create a summary t
 #| fig-width: 9
 #| fig-height: 9
 #| out-width: "100%"
+#| code-fold: false
 map_suitable_areas(oyster_temp_min, oyster_temp_max, oyster_depth_min, oyster_depth_max, oyster_name)
 ```
 
@@ -360,6 +366,7 @@ Let's visualize suitable locations for Yesso scallop aquaculture and create a su
 #| fig-width: 9
 #| fig-height: 9
 #| out-width: "100%"
+#| code-fold: false
 map_suitable_areas(scallop_temp_min, scallop_temp_max, scallop_depth_min, scallop_depth_max, scallop_name)
 ```
 
