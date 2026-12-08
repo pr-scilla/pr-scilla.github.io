@@ -8,7 +8,6 @@ citation:
 bibliography: references.bib
 image: oyster_aquaculture.jpg
 code-fold: true
-#draft: true
 ---
 ![Sorted oysters in crates](oyster_aquaculture.jpg)
 
