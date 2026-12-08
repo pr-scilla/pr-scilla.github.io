@@ -1,7 +1,7 @@
 ---
 title: "Farming the Pacific: Shellfish Aquaculture Potential Along the U.S. West Coast"
 description: "Analysing the suitability of United States west coast Exclusive Economic Zones for marine bivalve aquaculture"
-date: 12-2-2026
+date: 12-6-2026
 categories: [Aquaculture, R, MEDS]
 citation:
   url: https://pr-scilla.github.io/posts/2026-12-02-eds223-final/
